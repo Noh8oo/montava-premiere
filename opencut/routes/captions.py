@@ -282,6 +282,8 @@ def _segment_payloads(segments, *, include_words=True, precision=None):
 
 
 def _caption_review_summary(result_or_segments):
+    from opencut.core.captions import caption_review_reasons
+
     if isinstance(result_or_segments, dict):
         segments = result_or_segments.get("segments", []) or []
     else:
@@ -297,10 +299,14 @@ def _caption_review_summary(result_or_segments):
             reasons = set(seg.get("review_reasons", []) or [])
             human_review = safe_bool(seg.get("human_review_recommended", False), False)
             language = seg.get("language")
+            text = seg.get("text", "")
         else:
             reasons = set(getattr(seg, "review_reasons", []) or [])
             human_review = bool(getattr(seg, "human_review_recommended", False))
             language = getattr(seg, "language", None)
+            text = getattr(seg, "text", "")
+        reasons.discard("verify_numeric_values")
+        reasons.update(caption_review_reasons(language=language, text=str(text)))
         if human_review:
             review_count += 1
         if reasons.intersection({"low_asr_confidence", "low_language_confidence"}):

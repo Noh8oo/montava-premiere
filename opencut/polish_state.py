@@ -211,7 +211,8 @@ def _transcription_from_dict(d: dict):
 
     segs = []
     for seg in d.get("segments", []) or []:
-        review_reasons = list(seg.get("review_reasons") or [])
+        review_reasons = [reason for reason in (seg.get("review_reasons") or [])
+                          if reason != "verify_numeric_values"]
         if caption_review_reasons is not None:
             review_reasons.extend(
                 caption_review_reasons(

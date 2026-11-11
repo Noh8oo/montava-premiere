@@ -302,7 +302,10 @@ class CaptionSegment:
             confidence=self.confidence,
             boundary_confidence=self.boundary_confidence,
         )
-        self.review_reasons = _dedupe_reasons([*self.review_reasons, *computed])
+        self.review_reasons = _dedupe_reasons([
+            *[reason for reason in self.review_reasons if reason != "verify_numeric_values"],
+            *computed,
+        ])
         self.human_review_recommended = bool(
             self.human_review_recommended or self.review_reasons
         )
@@ -368,7 +371,8 @@ def caption_segment_to_dict(
         getattr(seg, "boundary_confidence", None)
     )
     review_reasons = _dedupe_reasons([
-        *list(getattr(seg, "review_reasons", []) or []),
+        *[reason for reason in (getattr(seg, "review_reasons", []) or [])
+          if reason != "verify_numeric_values"],
         *caption_review_reasons(
             language=language,
             text=str(getattr(seg, "text", "")),
