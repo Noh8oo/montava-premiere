@@ -1,0 +1,11 @@
+{
+  "vault": {
+    "available": true,
+    "secure": true,
+    "backend": "keyring.backends.Windows.WinVaultKeyring",
+    "insecure_opt_in": false,
+    "service": "OpenCut"
+  },
+  "credential_roundtrip": false,
+  "error_code": "CREDENTIAL_STORE_WRITE_FAILED"
+}

@@ -1,0 +1,47 @@
+{
+  "captured": "2026-10-24",
+  "python_packages": [
+    {
+      "filename": "jiwer-4.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/69/c9/172c525330c739a068c01050759a6f855ce16212db10a0359e690a03ac48/jiwer-4.0.0-py3-none-any.whl",
+      "sha256": "7efaf0bd336b095d99ddef9dd67e1ee829d75d58aa2a81d9639870b01d6d95ea"
+    },
+    {
+      "filename": "rapidfuzz-3.14.6-cp311-cp311-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/41/72/638db21d63041ba17c4ed482a8cd1fe6dc4d90bc84b2a28aaccc2611ff84/rapidfuzz-3.14.6-cp311-cp311-win_amd64.whl",
+      "sha256": "737a57cbca3e5c16decac86e205727bcd4b99c52f77c48bb44123078c5cd9a7a"
+    }
+  ],
+  "three": {
+    "version": "0.186.1",
+    "url": "https://registry.npmjs.org/three/-/three-0.186.1.tgz",
+    "sha256": "8cd068708ea44f2c73c944b1cead2ba2f0d5c15c8fc194e5700f4e4f4a033fe7",
+    "files": [
+      {
+        "filename": "three.module.js",
+        "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+      },
+      {
+        "filename": "three.core.js",
+        "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+      },
+      {
+        "filename": "LICENSE",
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    ]
+  },
+  "silero": {
+    "provider": "faster-whisper 1.1.1 bundled Silero v5",
+    "files": [
+      {
+        "filename": "silero_decoder_v5.onnx",
+        "sha256": "8c20344f509846a07ccd85827e8857017fae67fabd58689bec1af79e1d488307"
+      },
+      {
+        "filename": "silero_encoder_v5.onnx",
+        "sha256": "0e9fc8f56407693d283f99045fb95c2b90fdca3433ce5f83e2c121fb4e615075"
+      }
+    ]
+  }
+}

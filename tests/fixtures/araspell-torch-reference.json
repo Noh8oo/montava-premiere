@@ -1,0 +1,76 @@
+[
+  {
+    "input": "ذهبت الي الجامعه صباحا لكي احضر المحاضره الاولي ثم قابلت صديقي في المكتبه.",
+    "output": "ذهبت إلى الجامعة صباحا لكي أحضر المحاضرة الأولى ثم قابلت صديقي في المكتبة.",
+    "corrections": [
+      {
+        "start": 5,
+        "end": 8,
+        "original": "الي",
+        "replacement": "إلى",
+        "confidence": 0.9780487804878049,
+        "category": "mixed"
+      },
+      {
+        "start": 9,
+        "end": 16,
+        "original": "الجامعه",
+        "replacement": "الجامعة",
+        "confidence": 1.0,
+        "category": "ta_marbuta"
+      },
+      {
+        "start": 27,
+        "end": 31,
+        "original": "احضر",
+        "replacement": "أحضر",
+        "confidence": 0.8817317845828934,
+        "category": "hamza_alef"
+      },
+      {
+        "start": 32,
+        "end": 40,
+        "original": "المحاضره",
+        "replacement": "المحاضرة",
+        "confidence": 1.0,
+        "category": "ta_marbuta"
+      },
+      {
+        "start": 41,
+        "end": 47,
+        "original": "الاولي",
+        "replacement": "الأولى",
+        "confidence": 0.9794117647058823,
+        "category": "mixed"
+      },
+      {
+        "start": 66,
+        "end": 74,
+        "original": "المكتبه.",
+        "replacement": "المكتبة.",
+        "confidence": 0.9929494712103408,
+        "category": "ta_marbuta"
+      }
+    ]
+  },
+  {
+    "input": "هذا النص صحيح تماما.",
+    "output": "هذا النص صحيح تماما.",
+    "corrections": []
+  },
+  {
+    "input": "موعد أحمد في OpenCut هو 12:30 يوم 2026/10/30.",
+    "output": "موعد أحمد في OpenCut هو 12:30 يوم 2026/10/30.",
+    "corrections": []
+  },
+  {
+    "input": "شو بدك نعمل هسا؟",
+    "output": "شو بدك نعمل هسا؟",
+    "corrections": []
+  },
+  {
+    "input": "أَهْلًا بِكُمْ",
+    "output": "أَهْلًا بِكُمْ",
+    "corrections": []
+  }
+]

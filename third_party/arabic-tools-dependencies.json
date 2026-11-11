@@ -1,0 +1,26 @@
+[
+  {
+    "name": "numpy",
+    "version": "2.4.6",
+    "wheel": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+    "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "license_files": 18
+  },
+  {
+    "name": "RapidFuzz",
+    "version": "3.14.6",
+    "wheel": "rapidfuzz-3.14.6-cp311-cp311-win_amd64.whl",
+    "sha256": "737a57cbca3e5c16decac86e205727bcd4b99c52f77c48bb44123078c5cd9a7a",
+    "license": "MIT",
+    "license_files": 2
+  },
+  {
+    "name": "safetensors",
+    "version": "0.8.0",
+    "wheel": "safetensors-0.8.0-cp310-abi3-win_amd64.whl",
+    "sha256": "096ec1a98435df7beb08853bb5aa9081a84f23d0adc67ed1a0a10550f608373f",
+    "license": null,
+    "license_files": 1
+  }
+]

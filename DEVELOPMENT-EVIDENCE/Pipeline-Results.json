@@ -1,0 +1,79 @@
+{
+  "planner": "explicit fixture plan, no new LLM request",
+  "premiere_host_tested": false,
+  "checks": [
+    {
+      "name": "rejects_unsupported_plan_before_job",
+      "status": "passed",
+      "http_status": 400
+    },
+    {
+      "name": "six_steps_share_media_and_preserve_caption_timing",
+      "status": "passed",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\Editing-Pipeline\\Complete-Editing-Pipeline.mp4",
+      "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-fades-regression\\pipeline.fcproj",
+      "receipt": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-fades-regression\\pipeline_4ae4448e955e\\pipeline-receipt.json",
+      "seconds": 4.053,
+      "steps": 6,
+      "remapped_words": [
+        {
+          "text": "أهلاً",
+          "start": 0.5,
+          "end": 1.0
+        },
+        {
+          "text": "بالعالم",
+          "start": 2.541667,
+          "end": 3.041667
+        }
+      ],
+      "final_xml_imported": true,
+      "source_unchanged": true,
+      "decode_ok": true,
+      "caption_timing": "manually timed fixture"
+    },
+    {
+      "name": "repeated_cuts_map_back_to_original_source",
+      "status": "passed",
+      "seconds": 2.041667,
+      "source_spans": [
+        {
+          "source_end": 2.041666666666667,
+          "source_start": 1.0,
+          "timeline_end": 1.0416666666666667,
+          "timeline_start": 0.0
+        },
+        {
+          "source_end": 5.0,
+          "source_start": 4.0,
+          "timeline_end": 2.041666666666667,
+          "timeline_start": 1.0416666666666667
+        }
+      ],
+      "remapped_words": [
+        {
+          "text": "kept",
+          "start": 1.541667,
+          "end": 2.041667
+        }
+      ]
+    },
+    {
+      "name": "failure_never_publishes_partial_timeline",
+      "status": "passed",
+      "failed_after_completed_steps": 1,
+      "final_timeline_published": false
+    },
+    {
+      "name": "cancelled_plan_never_imports",
+      "status": "passed",
+      "final_timeline_published": false
+    },
+    {
+      "name": "cancel_between_steps_never_publishes",
+      "status": "passed",
+      "completed_steps": 1,
+      "final_timeline_published": false
+    }
+  ]
+}

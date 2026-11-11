@@ -1,0 +1,137 @@
+{
+  "status": "complete",
+  "plan": [
+    {
+      "type": "silence",
+      "params": {
+        "method": "energy",
+        "min_duration": 0.5,
+        "padding_after": 0.0,
+        "padding_before": 0.0,
+        "threshold": -35.0
+      }
+    },
+    {
+      "type": "normalize",
+      "params": {
+        "preset": "youtube"
+      }
+    },
+    {
+      "type": "grade",
+      "params": {
+        "mood": "warm sunset"
+      }
+    },
+    {
+      "type": "motion",
+      "params": {
+        "preset": "push_in",
+        "strength": "gentle"
+      }
+    },
+    {
+      "type": "reframe",
+      "params": {
+        "height": 320,
+        "mode": "crop",
+        "width": 180
+      }
+    },
+    {
+      "type": "captions",
+      "params": {
+        "language": "ar",
+        "max_words": 1,
+        "model": "tiny",
+        "max_duration": 2.5
+      }
+    }
+  ],
+  "source": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\six-second-fixture.mp4",
+  "steps": [
+    {
+      "index": 1,
+      "type": "silence",
+      "input": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\six-second-fixture.mp4",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\cut_b9313af470.mp4",
+      "duration_before": 6.0,
+      "duration_after": 4.041667,
+      "kept_ranges": [
+        [
+          0,
+          2.0416666666666665
+        ],
+        [
+          4.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "type": "normalize",
+      "input": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\cut_b9313af470.mp4",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\normalize_bff47fea58.mp4",
+      "duration_before": 4.041667,
+      "duration_after": 4.041667
+    },
+    {
+      "index": 3,
+      "type": "grade",
+      "input": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\normalize_bff47fea58.mp4",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\grade_872a324b80.mp4",
+      "duration_before": 4.041667,
+      "duration_after": 4.041667
+    },
+    {
+      "index": 4,
+      "type": "motion",
+      "input": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\grade_872a324b80.mp4",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\motion_7dfe62868b.mp4",
+      "duration_before": 4.041667,
+      "duration_after": 4.041667
+    },
+    {
+      "index": 5,
+      "type": "reframe",
+      "input": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\motion_7dfe62868b.mp4",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\reframe_8c566d1bbf.mp4",
+      "duration_before": 4.041667,
+      "duration_after": 4.041667
+    },
+    {
+      "index": 6,
+      "type": "captions",
+      "input": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\reframe_8c566d1bbf.mp4",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\word_captions_video_4333188483.mp4",
+      "duration_before": 4.041667,
+      "duration_after": 4.041667
+    }
+  ],
+  "effects_baked": true,
+  "premiere_host_tested": false,
+  "source_sha256": "899eb862d244c7b323f6a1867784652165ad2bfc9461dc34e37a02e7ce073dd8",
+  "output_path": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\word_captions_video_4333188483.mp4",
+  "xml_path": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\finished-timeline.xml",
+  "source_xml_path": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\source-cut-map.xml",
+  "source_spans": [
+    {
+      "source_start": 0.0,
+      "source_end": 2.0416666666666665,
+      "timeline_start": 0.0,
+      "timeline_end": 2.0416666666666665
+    },
+    {
+      "source_start": 4.0,
+      "source_end": 6.0,
+      "timeline_start": 2.0416666666666665,
+      "timeline_end": 4.041666666666666
+    }
+  ],
+  "srt_path": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\word_captions_90fbb57673.srt",
+  "transcript_path": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\pipeline-final-acceptance\\pipeline_bf9b6c05e0c0\\edited-transcript.json",
+  "duration": 4.041667,
+  "word_count": 2,
+  "decode_ok": true
+}

@@ -1,0 +1,28 @@
+{
+  "excluded": 0,
+  "files": [
+    {
+      "from": "D:/شات جي ي تي/2026-10-15/files-mentioned-by-the-user-n7/work/filmcraft-expansion-release/moving.mp4",
+      "item": 2,
+      "to": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\FilmCraft-Demo\\moving.mp4",
+      "trim": null
+    },
+    {
+      "from": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\filmcraft-expansion-release\\voice.wav",
+      "item": 8,
+      "to": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\FilmCraft-Demo\\voice.wav",
+      "trim": null
+    },
+    {
+      "from": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\filmcraft-expansion-release\\logo.png",
+      "item": 9,
+      "to": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\FilmCraft-Demo\\logo.png",
+      "trim": null
+    }
+  ],
+  "job": 1,
+  "mode": "collect",
+  "originalBytes": 445551,
+  "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\FilmCraft-Demo\\OpenCut-FilmCraft-Test.fcproj",
+  "resultBytes": 445551
+}

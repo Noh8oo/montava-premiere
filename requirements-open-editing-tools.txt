@@ -1,0 +1,5 @@
+# Install only after the engine's cv2/numpy/click/tqdm preflight.
+# --no-deps keeps the existing contrib cv2 provider required by object tracking.
+scenedetect==0.7.2 --hash=sha256:953b89fe7e6b82a497c263e26245ad599b004aa7afa74814312980479a040641
+pysubs2==1.8.0 --hash=sha256:05716f5039a9ebe32cd4d7673f923cf36204f3a3e99987f823ab83610b7035a0
+platformdirs==4.13.5 --hash=sha256:53d3ec4280b815c1e0b02edad7f9ee8fda1ba9c0865dd9c2e6e63849ce82fc1e

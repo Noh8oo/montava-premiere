@@ -1,0 +1,43 @@
+This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved
+
+
+Scope of the notice above
+=========================
+The notice above applies to the Stability AI Materials in this repository —
+the model weights in cond.onnx, dit.onnx and dec.onnx — which are derived from
+Stable Audio Open Small (https://huggingface.co/stabilityai/stable-audio-open-small).
+
+A copy of the Stability AI Community License is included as LICENSE.
+
+
+Changes made to the Stability AI Materials
+==========================================
+This repository contains a Derivative Work. The model was exported from its
+original PyTorch checkpoint (model.safetensors) to ONNX format.
+
+No weights were retrained, fine-tuned, pruned or quantized. All tensors remain
+fp32 and numerically equivalent to the original: measured relative RMS
+difference against the reference PyTorch implementation is approximately 6e-6.
+
+The export splits the single checkpoint into three ONNX graphs along the
+model's own module boundaries:
+
+  cond.onnx   T5 text encoder + numeric conditioning
+  dit.onnx    341M-parameter diffusion transformer (one denoising step)
+  dec.onnx    Oobleck autoencoder decoder (latent -> waveform)
+
+Structural changes required by the ONNX exporter, all behavior-preserving:
+
+  - weight normalization folded into the weights before export
+  - fp16 casting disabled, so the graphs are uniformly fp32
+  - decoder traced with a dynamic sequence axis
+
+The export script is included as export_onnx.py.
+
+
+Attributions for the Derivative Work
+====================================
+ONNX export by atauser001, for use in the QuickCut video editor.
+
+tokenizer.json is the tokenizer from google-t5/t5-base. It is NOT a Stability
+AI Material and is licensed under Apache-2.0.

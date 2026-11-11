@@ -1,0 +1,31 @@
+{
+  "repo": "stabilityai/stable-audio-3-small-sfx",
+  "revision": "30cb2644da54bfa63275d1bc7f1fa67fc718680f",
+  "license": "Stability AI Community License",
+  "files": [
+    {
+      "file": "models/tflite/t5gemma/encoder_fp16.tflite",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-optimized/resolve/30cb2644da54bfa63275d1bc7f1fa67fc718680f/tflite/t5gemma/encoder_fp16.tflite",
+      "size": 563818608,
+      "sha256": "8530d0b3e6b9b9dcf1239145c2a853fb749708eaddbb472ff8f0802b50059372"
+    },
+    {
+      "file": "models/tflite/sa3-sm-sfx/dit_w8a8.tflite",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-optimized/resolve/30cb2644da54bfa63275d1bc7f1fa67fc718680f/tflite/sa3-sm-sfx/dit_w8a8.tflite",
+      "size": 539350360,
+      "sha256": "d3f99409f446eff9a625768ba2ee09a2347ea90c4897c1662fbcd8837fae3045"
+    },
+    {
+      "file": "models/tflite/same-s/dec_w8a8.tflite",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-optimized/resolve/30cb2644da54bfa63275d1bc7f1fa67fc718680f/tflite/same-s/dec_w8a8.tflite",
+      "size": 94092016,
+      "sha256": "2fc31cdc42a54342233fb8c6da636565b1191d97002665e21812e981490434a6"
+    },
+    {
+      "file": "models/tokenizer.model",
+      "url": "https://raw.githubusercontent.com/Stability-AI/stable-audio-3/790793b89ddceea612be9ce42ff6830d18f6fa57/optimized/tflite/models/tokenizer.model",
+      "size": 4241003,
+      "sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+    }
+  ]
+}

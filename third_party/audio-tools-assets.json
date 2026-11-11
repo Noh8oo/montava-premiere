@@ -1,0 +1,39 @@
+{
+  "captured": "2026-10-24",
+  "model": "UVR-MDX-NET-Inst_HQ_3.onnx",
+  "uvr_parameter_hash": "55657dd70583b0fedfba5f67df11d711",
+  "parameters": {
+    "compensate": 1.022,
+    "mdx_dim_f_set": 3072,
+    "mdx_dim_t_set": 8,
+    "mdx_n_fft_scale_set": 6144,
+    "primary_stem": "Instrumental"
+  },
+  "assets": [
+    {
+      "filename": "download_checks.json",
+      "url": "https://raw.githubusercontent.com/TRvlvr/application_data/3826b05b570dbd4fbedbc807758803b35348ba1b/filelists/download_checks.json",
+      "sha256": "d3622e1fa19c161d3cf704927711b453d593a3f1eb0f2e0838c3136907935151",
+      "bytes": 28267
+    },
+    {
+      "filename": "mdx_model_data.json",
+      "url": "https://raw.githubusercontent.com/TRvlvr/application_data/3826b05b570dbd4fbedbc807758803b35348ba1b/mdx_model_data/model_data_new.json",
+      "sha256": "1aca8f9bcc57233bc714029663a9ec2345d9c7721f91e5e08f46392a879c6a9a",
+      "bytes": 15358
+    },
+    {
+      "filename": "vr_model_data.json",
+      "url": "https://raw.githubusercontent.com/TRvlvr/application_data/3826b05b570dbd4fbedbc807758803b35348ba1b/vr_model_data/model_data_new.json",
+      "sha256": "6a2021b9aa355c10f845b68c73944d47bd9e1fdf37b8a584b14ce8f88b09bb2f",
+      "bytes": 4380
+    },
+    {
+      "filename": "UVR-MDX-NET-Inst_HQ_3.onnx",
+      "url": "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx",
+      "sha256": "317554b07fe1ea5279a77f2b1520a41ea4b93432560c4ffd08792c30fddf9adc",
+      "bytes": 66759214
+    }
+  ],
+  "credits": "Audio Separator by Nomad Karaoke; UVR by Anjok07 and auFR33"
+}

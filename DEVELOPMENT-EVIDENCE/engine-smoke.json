@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "binaries": {
+    "ffmpeg": "D:\\\u0634\u0627\u062a \u062c\u064a \u064a \u062a\u064a\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\ffmpeg-test\\winrar-extracted\\ffmpeg-2026-10-15-git-afead44165-essentials_build\\bin\\ffmpeg.exe",
+    "ffprobe": "D:\\\u0634\u0627\u062a \u062c\u064a \u064a \u062a\u064a\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\ffmpeg-test\\winrar-extracted\\ffmpeg-2026-10-15-git-afead44165-essentials_build\\bin\\ffprobe.exe"
+  },
+  "source_seconds": 6,
+  "silences": [
+    {
+      "start": 2.0,
+      "end": 4.000021
+    }
+  ],
+  "kept_seconds": 3.9999789999999997,
+  "audio_clips_in_xml": 2,
+  "premiere_host_tested": false
+}

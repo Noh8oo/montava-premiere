@@ -1,0 +1,76 @@
+{
+  "repo": "mahmoudalrefaey/AraSpellX",
+  "source_revision": "d5d66c736b974c81215645468af40a5253c651e6",
+  "source_files": [
+    {
+      "filename": "araspellx/__init__.py",
+      "sha256": "e5d7dca5d92d9dba8953e186ee450a4c71c9ece767f8f91f7eb4cfbd46e0afd8"
+    },
+    {
+      "filename": "araspellx/text/normalize.py",
+      "sha256": "2f39ae1ca9ec7dd5ed860e857f7a0badfa99956e64f120732ae64aa484953917"
+    },
+    {
+      "filename": "araspellx/text/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "filename": "araspellx/text/charset.py",
+      "sha256": "cb210656e72a5d7bf0719a2fbb9c0cf8da7dd31dce08d187dbde697d9cac9eeb"
+    },
+    {
+      "filename": "araspellx/eval/metrics.py",
+      "sha256": "d9fd7465114b357c2361c6e1eb7370276548a17822ddb096d799f6df7c4b66ef"
+    },
+    {
+      "filename": "araspellx/eval/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "filename": "araspellx/eval/categories.py",
+      "sha256": "f9c65d77eb90987e3237a69c191fc965a4b2cb90fba156b9271c034ed7021a83"
+    },
+    {
+      "filename": "araspellx/data/labels.py",
+      "sha256": "a0fa437b760ae25423616b2861d9de9a40820fd9ebab767633fa730a7d898bd2"
+    },
+    {
+      "filename": "araspellx/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "filename": "LICENSE",
+      "sha256": "6c450c0dc466b93899eb08bb0431d7e1e38b752fa2444cf5175bc9b7b6f58db8"
+    }
+  ],
+  "model_revision": "c17b45bbecd80cc68c2d5e8907225949294d1ff0",
+  "model_files": [
+    {
+      "filename": "README.md",
+      "sha256": "4004fb2f152ffd3be0b7344ea2a50c3e3a1ab323ae83f49afe57a7aa12282a77",
+      "bytes": 13688
+    },
+    {
+      "filename": "calibration.json",
+      "sha256": "1e6492272bd03a477885c25592748c83ba43c479355ad83518e8c4c5df23fca0",
+      "bytes": 12155
+    },
+    {
+      "filename": "config.json",
+      "sha256": "4ab20cfcd12d7becd257aca01b36a720efc5b999189096721b427cb36c2de6eb",
+      "bytes": 8271
+    },
+    {
+      "filename": "labels.json",
+      "sha256": "a76f1823d9dbaee2fe51e89a16df8beaaca8d11e18de4699ea475149907720b9",
+      "bytes": 1594
+    },
+    {
+      "filename": "model.safetensors",
+      "sha256": "0dc7eb8ac3a482a5e748b937b4e6e5ef47d98eba357527fbf145fdc03c09b5af",
+      "bytes": 60282216
+    }
+  ],
+  "license": "mit",
+  "runtime_adapter": "NumPy CPU; reviewed Torch implementation used only to capture parity fixtures"
+}

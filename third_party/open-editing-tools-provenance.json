@@ -1,0 +1,34 @@
+[
+  {
+    "name": "scenedetect",
+    "version": "0.7.2",
+    "url": "https://files.pythonhosted.org/packages/59/db/2a0701e48dcbe50f91f8ae186ebb275885ef820a5f9348ff0b52299e4def/scenedetect-0.7.2-py3-none-any.whl",
+    "sha256": "953b89fe7e6b82a497c263e26245ad599b004aa7afa74814312980479a040641",
+    "filename": "scenedetect-0.7.2-py3-none-any.whl",
+    "requires": [
+      "click!=8.3.0,~=8.0",
+      "numpy",
+      "opencv-python",
+      "platformdirs",
+      "tqdm",
+      "av>=9.2; extra == \"pyav\"",
+      "moviepy; extra == \"moviepy\""
+    ]
+  },
+  {
+    "name": "pysubs2",
+    "version": "1.8.0",
+    "url": "https://files.pythonhosted.org/packages/99/09/0fc0719162e5ad723f71d41cf336f18b6b5054d70dc0fe42ace6b4d2bdc9/pysubs2-1.8.0-py3-none-any.whl",
+    "sha256": "05716f5039a9ebe32cd4d7673f923cf36204f3a3e99987f823ab83610b7035a0",
+    "filename": "pysubs2-1.8.0-py3-none-any.whl",
+    "requires_python": ">=3.9"
+  },
+  {
+    "name": "platformdirs",
+    "version": "4.13.5",
+    "url": "https://files.pythonhosted.org/packages/6c/8a/1d8cb3842909dc193a73835adedf412e32e18f8ffd59f43983949622fe6f/platformdirs-4.13.5-py3-none-any.whl",
+    "sha256": "53d3ec4280b815c1e0b02edad7f9ee8fda1ba9c0865dd9c2e6e63849ce82fc1e",
+    "filename": "platformdirs-4.13.5-py3-none-any.whl",
+    "requires_python": ">=3.11"
+  }
+]

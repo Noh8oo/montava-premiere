@@ -1,0 +1,7 @@
+{
+  "http_status": 200,
+  "status": "ok",
+  "version": "1.55.1",
+  "mode": "real loopback HTTP; testing=True skips background startup",
+  "premiere_host_tested": false
+}

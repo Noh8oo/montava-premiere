@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "planner": "mock",
+  "job_id": "853aa67bdcf5",
+  "audio_clips": 2,
+  "video_clips": 2,
+  "output_seconds": 4.01,
+  "decode_ok": true,
+  "output": "D:\\\u0634\u0627\u062a \u062c\u064a \u064a \u062a\u064a\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\Assistant-Pipeline-Mock.mp4",
+  "key_saved": false,
+  "premiere_host_tested": false
+}

@@ -1,0 +1,618 @@
+{
+  "premiere_tested": false,
+  "filmcraft_cli": "C:/Program Files/FilmCraft/filmcraft-cli.exe",
+  "checks": [
+    {
+      "name": "motion_presets",
+      "status": "passed",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Verified-Frames\\Editable-Motion.mp4",
+      "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\toolkit-verified-frames\\Editable-Motion.fcproj",
+      "import_ok": true,
+      "export_decode_ok": true,
+      "scale_parameters": [
+        {
+          "value": {
+            "Float": 100.0
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "value": {
+                "Float": 100.0
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 21189168000,
+              "value": {
+                "Float": 100.01480000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 31783752000,
+              "value": {
+                "Float": 100.05869999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 52972920000,
+              "value": {
+                "Float": 100.13049999999998
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 63567504000,
+              "value": {
+                "Float": 100.22930000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 84756672000,
+              "value": {
+                "Float": 100.35419999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 105945840000,
+              "value": {
+                "Float": 100.50399999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 116540424000,
+              "value": {
+                "Float": 100.67779999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 137729592000,
+              "value": {
+                "Float": 100.8747
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 148324176000,
+              "value": {
+                "Float": 101.09349999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 169513344000,
+              "value": {
+                "Float": 101.33330000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 190702512000,
+              "value": {
+                "Float": 101.59320000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 201297096000,
+              "value": {
+                "Float": 101.87200000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 222486264000,
+              "value": {
+                "Float": 102.16879999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 233080848000,
+              "value": {
+                "Float": 102.4827
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 254270016000,
+              "value": {
+                "Float": 102.8125
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 275459184000,
+              "value": {
+                "Float": 103.1573
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 286053768000,
+              "value": {
+                "Float": 103.5162
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 307242936000,
+              "value": {
+                "Float": 103.888
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 317837520000,
+              "value": {
+                "Float": 104.2718
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 339026688000,
+              "value": {
+                "Float": 104.6667
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 360215856000,
+              "value": {
+                "Float": 105.0715
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 370810440000,
+              "value": {
+                "Float": 105.48530000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 391999608000,
+              "value": {
+                "Float": 105.9072
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 402594192000,
+              "value": {
+                "Float": 106.33600000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 423783360000,
+              "value": {
+                "Float": 106.77080000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 444972528000,
+              "value": {
+                "Float": 107.21069999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 455567112000,
+              "value": {
+                "Float": 107.65450000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 476756280000,
+              "value": {
+                "Float": 108.1013
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 487350864000,
+              "value": {
+                "Float": 108.55019999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 508540032000,
+              "value": {
+                "Float": 109.00000000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 529729200000,
+              "value": {
+                "Float": 109.4498
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 540323784000,
+              "value": {
+                "Float": 109.89869999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 561512952000,
+              "value": {
+                "Float": 110.3455
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 572107536000,
+              "value": {
+                "Float": 110.7893
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 593296704000,
+              "value": {
+                "Float": 111.2292
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 614485872000,
+              "value": {
+                "Float": 111.664
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 625080456000,
+              "value": {
+                "Float": 112.0928
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 646269624000,
+              "value": {
+                "Float": 112.51469999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 656864208000,
+              "value": {
+                "Float": 112.92850000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 678053376000,
+              "value": {
+                "Float": 113.3333
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 699242544000,
+              "value": {
+                "Float": 113.72819999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 709837128000,
+              "value": {
+                "Float": 114.112
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 731026296000,
+              "value": {
+                "Float": 114.4838
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 741620880000,
+              "value": {
+                "Float": 114.84270000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 762810048000,
+              "value": {
+                "Float": 115.1875
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 783999216000,
+              "value": {
+                "Float": 115.5173
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 794593800000,
+              "value": {
+                "Float": 115.8312
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 815782968000,
+              "value": {
+                "Float": 116.12800000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 826377552000,
+              "value": {
+                "Float": 116.4068
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 847566720000,
+              "value": {
+                "Float": 116.66669999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 868755888000,
+              "value": {
+                "Float": 116.90650000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 879350472000,
+              "value": {
+                "Float": 117.12530000000001
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 900539640000,
+              "value": {
+                "Float": 117.3222
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 911134224000,
+              "value": {
+                "Float": 117.496
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 932323392000,
+              "value": {
+                "Float": 117.6458
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 953512560000,
+              "value": {
+                "Float": 117.7707
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 964107144000,
+              "value": {
+                "Float": 117.8695
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 985296312000,
+              "value": {
+                "Float": 117.9413
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 995890896000,
+              "value": {
+                "Float": 117.98519999999999
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            },
+            {
+              "time": 1006485480000,
+              "value": {
+                "Float": 118.0
+              },
+              "interp": "Linear",
+              "out_influence": 0.3333333333333333,
+              "in_influence": 0.3333333333333333
+            }
+          ]
+        }
+      ],
+      "rendered_presets": 28,
+      "keyframes_preserved": true,
+      "rendered_preview": {
+        "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Verified-Frames\\Motion-Preview.mp4",
+        "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\toolkit-verified-frames\\Motion-Preview.fcproj",
+        "import_ok": true,
+        "export_decode_ok": true
+      }
+    },
+    {
+      "name": "object_tracking",
+      "status": "passed",
+      "tracked_frames": 96,
+      "mean_x_error_pixels": 0.9479166666666666,
+      "attachments": {
+        "label": {
+          "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Verified-Frames\\Tracking-label.mp4",
+          "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\toolkit-verified-frames\\Tracking-label.fcproj",
+          "import_ok": true,
+          "export_decode_ok": true
+        },
+        "stabilize": {
+          "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Verified-Frames\\Tracking-stabilize.mp4",
+          "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\toolkit-verified-frames\\Tracking-stabilize.fcproj",
+          "import_ok": true,
+          "export_decode_ok": true
+        }
+      },
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Verified-Frames\\Object-Tracking.mp4",
+      "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\toolkit-verified-frames\\Object-Tracking.fcproj",
+      "import_ok": true,
+      "export_decode_ok": true
+    },
+    {
+      "name": "sentence_auto_zoom",
+      "status": "passed",
+      "boundaries": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Verified-Frames\\Speech-Auto-Zoom.mp4",
+      "project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\work\\toolkit-verified-frames\\Speech-Auto-Zoom.fcproj",
+      "import_ok": true,
+      "export_decode_ok": true
+    }
+  ],
+  "fixture_sha256": "20d9fab5317aafdf38af7102ede5ca82ab64391326cba7cf06e55c3968ac2033"
+}

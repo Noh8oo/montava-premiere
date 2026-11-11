@@ -1,0 +1,73 @@
+{
+  "host": "FilmCraft",
+  "checks": [
+    {
+      "name": "logo_follows_tracked_object_after_filmcraft_export",
+      "status": "passed",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\Logo-Tracking.mp4",
+      "frames": 96,
+      "logo_centres": [
+        [
+          54.5,
+          104.5
+        ],
+        [
+          147.805651958354,
+          104.00842835894893
+        ]
+      ]
+    },
+    {
+      "name": "tracked_blur_is_rendered_in_filmcraft",
+      "status": "passed",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\Tracking-Blur.mp4",
+      "blur_variance_ratio": 0.004533744684916425
+    },
+    {
+      "name": "occlusion_reports_loss_and_hides_attachment",
+      "status": "passed",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\Tracking-Lost.mp4",
+      "lost_frames": 48,
+      "attachment_hidden_on_loss": true,
+      "automatic_reacquisition_tested": false
+    },
+    {
+      "name": "project_cleanup_applies_reviewed_plan_to_new_copy",
+      "status": "passed",
+      "output_project": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\filmcraft_cleanup_e51d7ce0e9.work\\organized.fcproj",
+      "output": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\Organized-Project.mp4",
+      "moved": 3,
+      "timeline_unchanged": true,
+      "media_paths_unchanged": true,
+      "original_project_unchanged": true,
+      "repeated_plan_has_no_moves": true,
+      "host_readback_verified": true
+    },
+    {
+      "name": "voice_measurement_detects_fixture_hum",
+      "status": "passed",
+      "report": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\voice_diagnosis_27c1810165.json",
+      "seconds": 4.0,
+      "issues": [
+        {
+          "id": "possible_hum",
+          "message_ar": "طاقة مركزة حول 50 هرتز وتوافقياته؛ استمع للتحقق من طنين كهربائي محتمل.",
+          "severity": "review"
+        }
+      ],
+      "neural_analysis": false
+    },
+    {
+      "name": "micro_fades_reduce_join_discontinuity_without_retiming",
+      "status": "passed",
+      "hard_join_peak_delta": 1.0567752122879028,
+      "faded_join_peak_delta": 0.0030618831515312195,
+      "fade_ms": 5,
+      "timeline_duration_changed": false,
+      "filmcraft_export_verified": true,
+      "hard_join_video": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\Cut-Join-Hard.mp4",
+      "faded_join_video": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\FilmCraft-Expansion\\Cut-Join-Faded.mp4"
+    }
+  ],
+  "new_llm_request": false
+}
