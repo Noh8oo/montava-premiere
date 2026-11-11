@@ -647,6 +647,18 @@ def test_transcript_route_returns_segment_review_metadata(monkeypatch):
     assert payload["segments"][0]["review_reasons"] == ["language_requires_human_review"]
 
 
+def test_saved_arabic_transcript_recomputes_numeric_review():
+    from opencut.polish_state import _transcription_from_dict
+
+    result = _transcription_from_dict({
+        "language": "ar",
+        "segments": [{"text": "سنة ٢٠٢٧", "start": 0, "end": 1, "language": "ar"}],
+    })
+
+    assert result.segments[0].text == "سنة ٢٠٢٧"
+    assert "verify_numeric_values" in result.segments[0].review_reasons
+
+
 def test_arabic_numeric_review_is_visible_in_caption_payloads():
     from opencut.core.captions import CaptionSegment
     from opencut.routes.captions import _caption_review_summary, _segment_payloads
