@@ -180,6 +180,7 @@ class TestSpatialAudio(unittest.TestCase):
         self.assertEqual(r.output_layout, "binaural")
         self.assertEqual(r.channels, 2)
 
+    @patch("opencut.core.spatial_audio.get_ffprobe_path", new=lambda: "ffprobe")
     @patch("opencut.core.spatial_audio.subprocess.run")
     def test_detect_channel_layout_returns_dict(self, mock_run):
         mock_run.return_value = MagicMock(
@@ -195,6 +196,7 @@ class TestSpatialAudio(unittest.TestCase):
         self.assertEqual(result["channels"], 6)
         self.assertEqual(result["sample_rate"], 48000)
 
+    @patch("opencut.core.spatial_audio.get_ffprobe_path", new=lambda: "ffprobe")
     @patch("opencut.core.spatial_audio.subprocess.run")
     def test_detect_channel_layout_fallback_on_error(self, mock_run):
         mock_run.return_value = MagicMock(returncode=1, stdout=b"")

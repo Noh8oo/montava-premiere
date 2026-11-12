@@ -1,0 +1,82 @@
+[
+  {
+    "round": 1,
+    "area": "caption-review",
+    "exit_code": 0,
+    "seconds": 18.5,
+    "summary": "22 passed in 16.23s"
+  },
+  {
+    "round": 2,
+    "area": "caption-roundtrip",
+    "exit_code": 1,
+    "seconds": 3.7,
+    "summary": "1 failed, 24 passed in 2.38s",
+    "recheck": {
+      "fix": "Circular route import fixed",
+      "exit_code": 0,
+      "summary": "25 passed"
+    }
+  },
+  {
+    "round": 3,
+    "area": "arabic-text",
+    "exit_code": 0,
+    "seconds": 9.98,
+    "summary": "59 passed in 8.62s"
+  },
+  {
+    "round": 4,
+    "area": "caption-export",
+    "exit_code": 0,
+    "seconds": 7.14,
+    "summary": "29 passed in 5.83s"
+  },
+  {
+    "round": 5,
+    "area": "audio-sync-separation",
+    "exit_code": 0,
+    "seconds": 6.5,
+    "summary": "133 passed in 5.26s"
+  },
+  {
+    "round": 6,
+    "area": "audio-processing",
+    "exit_code": 1,
+    "seconds": 13.83,
+    "summary": "2 failed, 236 passed in 12.51s",
+    "recheck": {
+      "fix": "Isolate subprocess mock from FFprobe resolver",
+      "exit_code": 0,
+      "summary": "238 passed"
+    }
+  },
+  {
+    "round": 7,
+    "area": "neural-audio",
+    "exit_code": 0,
+    "seconds": 15.97,
+    "summary": "36 passed in 14.84s"
+  },
+  {
+    "round": 8,
+    "area": "person-matte",
+    "exit_code": 0,
+    "seconds": 7.03,
+    "summary": "33 passed in 5.78s"
+  },
+  {
+    "round": 9,
+    "area": "tracking",
+    "exit_code": 0,
+    "seconds": 8.16,
+    "summary": "74 passed in 6.62s"
+  },
+  {
+    "round": 10,
+    "area": "editing-workflows",
+    "exit_code": 0,
+    "seconds": 64.23,
+    "summary": "156 passed in 62.34s (0:01:02)"
+  }
+]

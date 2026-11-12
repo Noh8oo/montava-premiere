@@ -647,6 +647,18 @@ def test_transcript_route_returns_segment_review_metadata(monkeypatch):
     assert payload["segments"][0]["review_reasons"] == ["language_requires_human_review"]
 
 
+def test_review_summary_counts_recomputed_reasons_without_saved_flags():
+    from opencut.routes.captions import _caption_review_summary
+
+    summary = _caption_review_summary({"segments": [
+        {"text": "سنة ٢٠٢٧", "language": "ar", "start": 0, "end": 1},
+        {"text": "hello", "language": "en", "start": 1, "end": 2},
+    ]})
+    assert summary["numeric_review_segments"] == 1
+    assert summary["human_review_segments"] == 1
+    assert summary["human_review_recommended"] is True
+
+
 def test_numeric_review_disappears_after_numbers_are_removed():
     from opencut.core.captions import CaptionSegment, caption_segment_to_dict
     from opencut.polish_state import _transcription_from_dict

@@ -1,9 +1,7 @@
 """Resumable interview-polish workflow routes."""
 
-__all__ = [
-    "interview_polish",
-    "interview_polish_clear_state",
-]
+# The shared contract can import this module while it is still initializing.
+__all__ = []
 
 from .captions import (
     CaptionConfig,
@@ -402,6 +400,15 @@ def interview_polish_clear_state():
         return jsonify({"error": str(e)}), 400
     removed = clear_state(filepath)
     return jsonify({"ok": True, "removed": removed, "filepath": filepath})
+
+
+__all__ = ["interview_polish", "interview_polish_clear_state"]
+
+# Preserve the public contract for either import order.
+from . import captions as _caption_contract
+
+_caption_contract.interview_polish = interview_polish
+_caption_contract.interview_polish_clear_state = interview_polish_clear_state
 
 
 # ---------------------------------------------------------------------------

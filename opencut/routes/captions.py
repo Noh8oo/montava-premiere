@@ -307,7 +307,7 @@ def _caption_review_summary(result_or_segments):
             text = getattr(seg, "text", "")
         reasons.discard("verify_numeric_values")
         reasons.update(caption_review_reasons(language=language, text=str(text)))
-        if human_review:
+        if human_review or reasons:
             review_count += 1
         if reasons.intersection({"low_asr_confidence", "low_language_confidence"}):
             low_confidence_count += 1
