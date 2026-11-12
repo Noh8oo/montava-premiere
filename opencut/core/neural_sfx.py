@@ -188,7 +188,8 @@ def generate(prompt,output_dir,duration=2,seed=42,on_progress=None,*,gain_db=-9)
             if peak==0:raise RuntimeError('Small-SFX returned silence')
             gain=min(1.,.95/peak)*10**(gain_db/20)
             adjusted=scratch/'adjusted.wav'
-            filters=f'volume={gain},afade=t=in:d=0.01,afade=t=out:st={frames/44100-.01}:d=0.01'
+            # Keep sharp attacks while tapering the boundary to avoid clicks.
+            filters=f'volume={gain},afade=t=in:d=0.002,afade=t=out:st={frames/44100-.01}:d=0.01'
             _ffmpeg(['-v','error','-xerror','-i',str(generated),'-af',filters,
                      '-c:a','pcm_s16le',str(adjusted)])
             result=dict(frames=frames,sample_rate=44100,channels=2,raw_peak=peak,gain=gain)

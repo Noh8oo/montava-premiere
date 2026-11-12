@@ -40,6 +40,16 @@ def test_disappearing_opaque_subject_does_not_leave_trail():
     assert not result.any()
 
 
+def test_cleared_soft_foreground_does_not_leave_a_faint_trail():
+    stabilizer = TemporalMatte()
+    image = np.full((80,120,3),80,dtype=np.uint8)
+    previous = np.full((80,120),40,dtype=np.uint8)
+    current = np.zeros((80,120),dtype=np.uint8)
+    stabilizer.filter(image,previous)
+    result,_ = stabilizer.filter(image,current)
+    assert not result.any()
+
+
 def test_resize_resets_and_preserves_first_frame():
     filter=TemporalMatte();filter.filter(np.zeros((64,64,3),dtype=np.uint8),np.zeros((64,64),dtype=np.uint8))
     a=np.full((80,120),127,dtype=np.uint8);result,report=filter.filter(np.zeros((80,120,3),dtype=np.uint8),a)

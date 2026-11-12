@@ -45,7 +45,8 @@ class TemporalMatte:
         # Never carry an opaque old foreground into a new clear background.
         agreement=np.abs(warped.astype(np.int16)-alpha.astype(np.int16))<=51
         uncertain=((alpha>7)&(alpha<248))|((warped>7)&(warped<248))
-        mask &= agreement & uncertain
+        # Newly cleared pixels must not inherit residual foreground alpha.
+        mask &= agreement & uncertain & (alpha>7)
         blended=np.rint(.75*alpha.astype(np.float32)+.25*warped.astype(np.float32)).astype(np.uint8)
         result=np.where(mask,blended,alpha).astype(np.uint8)
         report['changed_pixels']=int(np.count_nonzero(result!=alpha))

@@ -88,9 +88,10 @@ def clean_islands(alpha,mode='off'):
     count,labels,stats,_=cv2.connectedComponentsWithStats((alpha>=32).astype(np.uint8),8)
     if count<=1:return alpha.copy(),dict(mode=mode,removed_pixels=0,components=0)
     main=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
-    # Keep a three-pixel soft-edge margin rather than thresholding the final
-    # matte. This mode deliberately retains only one connected subject.
-    support=cv2.dilate((labels==main).astype(np.uint8),np.ones((7,7),dtype=np.uint8))
+    # Scale the soft-edge margin with output resolution to retain fine hair.
+    # This mode deliberately retains only one connected subject.
+    radius=max(3,min(8,round(min(alpha.shape)/180)))
+    support=cv2.dilate((labels==main).astype(np.uint8),np.ones((2*radius+1,2*radius+1),dtype=np.uint8))
     cleaned=alpha*support
     return cleaned,dict(mode=mode,removed_pixels=int(np.count_nonzero((alpha>0)&(cleaned==0))),
         components=count-1,retained_component_area=int(stats[main,cv2.CC_STAT_AREA]),
