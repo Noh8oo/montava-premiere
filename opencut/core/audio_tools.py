@@ -81,7 +81,13 @@ def synchronize_subtitles(filepath,output_dir,subtitle_path,max_offset=60,fix_fr
         if on_progress:on_progress(10,'Synchronizing subtitles locally')
         data=_worker(dict(task='sync',reference=worker_ref,subtitle=original['output_path'],output=str(aligned),
                           max_offset=maximum,fix_framerate=fix_framerate,ffmpeg_dir=str(Path(kit.get_ffmpeg_path()).parent)),scratch)
-        result=normalize_subtitles(str(aligned),scratch)
+        try:
+            result=normalize_subtitles(str(aligned),scratch)
+        except ValueError as error:
+            raise RuntimeError(
+                'Subtitle alignment returned unusable captions. Check that the subtitles match '
+                'the reference audio and review the allowed offset; no result published'
+            ) from error
         if [r['text'] for r in original['captions']] != [r['text'] for r in result['captions']]:
             raise RuntimeError('Alignment changed or dropped subtitle text; no result published')
         offset=kit.number(data.get('offset_seconds'),-maximum,maximum,'alignment offset')

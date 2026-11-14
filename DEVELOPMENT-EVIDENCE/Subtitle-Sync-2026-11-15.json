@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "known_shift_seconds": 1.25,
+  "result": {
+    "engine": "ffsubsync",
+    "engine_version": "0.5.1",
+    "output_path": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\Subtitle-Sync-2026-11-15\\synchronized_subtitles_d0d1131467.srt",
+    "caption_count": 19,
+    "source_sha256": "825309f32cadf6ca31a7aebfabbeec15610f3ed9258245e1e3ddb76cdff77510",
+    "reference_sha256": "60b980f5191f35ad561ae5147227b7c5026e6c250b3b0801c6152383e340fbaa",
+    "offset_seconds": -1.11,
+    "framerate_scale_factor": 1.0,
+    "preview": [
+      {
+        "text": "بحاجات فيها يعني",
+        "before_start": 1.33,
+        "after_start": 0.22,
+        "before_end": 3.689,
+        "after_end": 2.579
+      },
+      {
+        "text": "قدر ما تتولى",
+        "before_start": 3.689,
+        "after_start": 2.579,
+        "before_end": 5.41,
+        "after_end": 4.3
+      },
+      {
+        "text": "محمد جوز عيف",
+        "before_start": 5.41,
+        "after_start": 4.3,
+        "before_end": 6.589,
+        "after_end": 5.479
+      },
+      {
+        "text": "وضانة خانجية الإعانية",
+        "before_start": 6.589,
+        "after_start": 5.479,
+        "before_end": 8.53,
+        "after_end": 7.42
+      },
+      {
+        "text": "ما هي عقوبة",
+        "before_start": 13.269,
+        "after_start": 12.159,
+        "before_end": 14.47,
+        "after_end": 13.36
+      },
+      {
+        "text": "التحرش الجنسي في",
+        "before_start": 14.47,
+        "after_start": 13.36,
+        "before_end": 15.769,
+        "after_end": 14.659
+      },
+      {
+        "text": "الخانجية التوزي؟",
+        "before_start": 15.769,
+        "after_start": 14.659,
+        "before_end": 17.089,
+        "after_end": 15.979
+      },
+      {
+        "text": "ايه هي المجل",
+        "before_start": 21.539,
+        "after_start": 20.429,
+        "before_end": 22.42,
+        "after_end": 21.31
+      },
+      {
+        "text": "الرسمية لتنديم الدول",
+        "before_start": 22.42,
+        "after_start": 21.31,
+        "before_end": 24.1,
+        "after_end": 22.99
+      },
+      {
+        "text": "الإسلامية",
+        "before_start": 24.1,
+        "after_start": 22.99,
+        "before_end": 25.3,
+        "after_end": 24.19
+      },
+      {
+        "text": "أنا درسة وليد",
+        "before_start": 27.859,
+        "after_start": 26.749,
+        "before_end": 29.14,
+        "after_end": 28.03
+      },
+      {
+        "text": "بن سام المحمد",
+        "before_start": 29.14,
+        "after_start": 28.03,
+        "before_end": 30.579,
+        "after_end": 29.469
+      },
+      {
+        "text": "في أي عام",
+        "before_start": 32.75,
+        "after_start": 31.64,
+        "before_end": 33.729,
+        "after_end": 32.619
+      },
+      {
+        "text": "اختير الرئيس الأمريكي",
+        "before_start": 33.729,
+        "after_start": 32.619,
+        "before_end": 34.99,
+        "after_end": 33.88
+      },
+      {
+        "text": "جون كاندي",
+        "before_start": 34.99,
+        "after_start": 33.88,
+        "before_end": 35.63,
+        "after_end": 34.52
+      },
+      {
+        "text": "في أي عام",
+        "before_start": 41.299,
+        "after_start": 40.189,
+        "before_end": 42.28,
+        "after_end": 41.17
+      },
+      {
+        "text": "تأسس مكتب الأمم",
+        "before_start": 42.28,
+        "after_start": 41.17,
+        "before_end": 43.46,
+        "after_end": 42.35
+      },
+      {
+        "text": "متاحية المعني في",
+        "before_start": 43.46,
+        "after_start": 42.35,
+        "before_end": 45.159,
+        "after_end": 44.049
+      },
+      {
+        "text": "المخدرات والجريمة",
+        "before_start": 45.159,
+        "after_start": 44.049,
+        "before_end": 46.42,
+        "after_end": 45.31
+      }
+    ],
+    "text_preserved": true,
+    "requires_review": true,
+    "original_unchanged": true,
+    "styling_preserved": false
+  },
+  "host": {
+    "status": "passed",
+    "movie": "D:\\شات جي ي تي\\2026-10-15\\files-mentioned-by-the-user-n7\\outputs\\Subtitle-Sync-2026-11-15\\Synchronized-FilmCraft.mp4",
+    "duration": 49.728,
+    "import_timing_error_seconds": 0.020666666666667055
+  },
+  "residual_shift_seconds": 0.14
+}

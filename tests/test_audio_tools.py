@@ -23,6 +23,18 @@ def install_fake_sync(monkeypatch, change_text=False, scale=1):
     monkeypatch.setattr(tools.kit,'get_ffmpeg_path',lambda:'C:/verified/ffmpeg.exe')
 
 
+def test_empty_alignment_has_actionable_error_and_publishes_nothing(tmp_path,monkeypatch):
+    install_fake_sync(monkeypatch)
+    def empty_worker(task,scratch):
+        Path(task['output']).write_text('',encoding='utf-8')
+        return dict(engine_version='0.5.1',offset_seconds=-1,framerate_scale_factor=1)
+    monkeypatch.setattr(tools,'_worker',empty_worker)
+    source=srt(tmp_path/'input.srt')
+    with pytest.raises(RuntimeError,match='Check that the subtitles match'):
+        tools.synchronize_subtitles(str(source),str(tmp_path/'out'),str(source))
+    assert not list((tmp_path/'out').glob('synchronized_subtitles_*.srt'))
+
+
 def test_sync_preserves_arabic_text_and_original_files(tmp_path,monkeypatch):
     install_fake_sync(monkeypatch)
     source=srt(tmp_path/'delayed.srt');reference=srt(tmp_path/'reference.srt',2)
