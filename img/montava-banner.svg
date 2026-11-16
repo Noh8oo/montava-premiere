@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title">
+<title id="title">Montava by Nihad</title>
+<defs><linearGradient id="bg"><stop stop-color="#101b2d"/><stop offset="1" stop-color="#080d16"/></linearGradient></defs>
+<rect width="1200" height="340" rx="24" fill="url(#bg)"/>
+<path d="M60 65h45" stroke="#f5b768" stroke-width="5"/>
+<text x="60" y="108" font-family="Arial,sans-serif" font-size="16" letter-spacing="5" fill="#acbace">CREATED WITH NIHAD</text>
+<text x="55" y="205" font-family="Arial,sans-serif" font-size="87" font-weight="700" fill="#f4f6fa">MONTAVA</text>
+<text x="60" y="258" font-family="Arial,sans-serif" font-size="22" fill="#acbace">A more thoughtful editing workflow.</text>
+<g transform="translate(700 65)">
+<rect width="440" height="220" rx="16" fill="#152237" stroke="#334864"/>
+<path d="M20 40h400" stroke="#334864"/>
+<circle cx="22" cy="20" r="4" fill="#f5b768"/><circle cx="38" cy="20" r="4" fill="#637791"/><circle cx="54" cy="20" r="4" fill="#637791"/>
+<rect x="20" y="65" width="155" height="35" rx="5" fill="#41688d"/><rect x="183" y="65" width="110" height="35" rx="5" fill="#325373"/><rect x="301" y="65" width="119" height="35" rx="5" fill="#41688d"/>
+<rect x="60" y="113" width="160" height="28" rx="5" fill="#f5b768"/><rect x="228" y="113" width="125" height="28" rx="5" fill="#a47946"/>
+<rect x="20" y="154" width="400" height="40" rx="5" fill="#194447"/>
+<path d="M30 174h20l5-9 5 18 5-25 5 30 5-14h25l5-12 5 23 5-28 5 30 5-13h25l5-8 5 18 5-24 5 27 5-13h25l5-9 5 18 5-25 5 29 5-13h25l5-10 5 21 5-27 5 29 5-13h25l5-8 5 18 5-24 5 26 5-12h35" fill="none" stroke="#68bdb0" stroke-width="2"/>
+<path d="M255 49v153" stroke="#fff0d8" stroke-width="2"/>
+</g></svg>
