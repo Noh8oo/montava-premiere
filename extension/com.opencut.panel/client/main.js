@@ -1,5 +1,5 @@
 /* ============================================================
-   OpenCut CEP Panel - Main Controller v1.55.1
+   Montava CEP Panel - Main Controller v1.55.1
    6-Tab Professional Toolkit
    ============================================================ */
 (function () {
@@ -17876,7 +17876,7 @@
         scanProjectMedia();
         populateRecentFiles();
 
-        // Periodic soft re-scan: picks up media imported outside OpenCut
+        // Periodic soft re-scan: picks up media imported outside Montava
         // (e.g. user dragging files into Premiere, or Media Browser imports).
         // Shared helper so the reconnect path can restart this after
         // cleanupTimers() kills it on disconnect.

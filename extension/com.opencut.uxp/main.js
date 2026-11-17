@@ -45,7 +45,7 @@ function escapeHtmlForUiController(str) {
 }
 
 /**
- * OpenCut UXP Panel — main.js
+ * Montava UXP Panel — main.js
  * Requires Premiere Pro 25.6+ (UXP GA)
  *
  * Key differences from the CEP panel:
@@ -310,7 +310,7 @@ async function fetchLocaleJson(path) {
       return await response.json();
     }
   } catch (err) {
-    console.warn(`[OpenCut UXP] Locale file unavailable: ${path}`, err);
+    console.warn(`[Montava UXP] Locale file unavailable: ${path}`, err);
   }
   return null;
 }
@@ -439,7 +439,7 @@ let BACKEND = runtimeState.backendUrl;
 async function refreshBackendBaseUrl() {
   const detected = await detectBackend();
   if (detected !== BACKEND) {
-    console.log(`[OpenCut UXP] Backend switched from ${BACKEND} to ${detected}`);
+    console.log(`[Montava UXP] Backend switched from ${BACKEND} to ${detected}`);
   }
   BACKEND = detected;
   runtimeState.backendUrl = detected;
@@ -2245,7 +2245,7 @@ let _latestHostWriteVerificationUxp = null;
 async function runCheckpointedUxpHostWrite(spec, writeHost) {
   if (runtimeState.backendVersion &&
       !isVersionAtLeast(runtimeState.backendVersion, CHECKPOINT_MIN_BACKEND_VERSION)) {
-    const error = `backend v${runtimeState.backendVersion} is too old; OpenCut v${CHECKPOINT_MIN_BACKEND_VERSION} or newer is required for recovery checkpoints`;
+    const error = `backend v${runtimeState.backendVersion} is too old; Montava v${CHECKPOINT_MIN_BACKEND_VERSION} or newer is required for recovery checkpoints`;
     UIController.showToast(
       formatI18n("uxp.journal.checkpoint_failed", "Could not create a recovery checkpoint: {error}. No Premiere changes were made.", { error }),
       "error"
@@ -6796,7 +6796,7 @@ async function checkConnection({ rescan = false, background = false } = {}) {
     if (detected !== previousBackend) {
       BACKEND = detected;
       runtimeState.backendUrl = detected;
-      console.log(`[OpenCut UXP] Backend moved from ${previousBackend} to ${BACKEND}`);
+      console.log(`[Montava UXP] Backend moved from ${previousBackend} to ${BACKEND}`);
       r = await BackendClient.get("/health");
     }
   }
@@ -9144,7 +9144,7 @@ async function runShortsPipelineUxp() {
 }
 
 async function initApp() {
-  console.log(`[OpenCut UXP] v${VERSION} initialising...`);
+  console.log(`[Montava UXP] v${VERSION} initialising...`);
   UXPThemeSync.start();
   window.addEventListener("beforeunload", () => {
     UXPThemeSync.dispose();
@@ -9197,7 +9197,7 @@ async function initApp() {
 
   // Detect which port the backend is running on (5679-5689)
   await refreshBackendBaseUrl();
-  console.log(`[OpenCut UXP] Backend detected at: ${BACKEND}`);
+  console.log(`[Montava UXP] Backend detected at: ${BACKEND}`);
 
   // Init UXP Premiere Pro bridge (non-blocking)
   PProBridge.init().then(() => {
