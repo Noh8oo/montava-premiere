@@ -1,0 +1,28 @@
+{
+  "bytes": 200046643,
+  "sha256": "0511ffc3ed4b5972bc01069eb2270656365e0e5c736786e6f4c9c9c359c39f7e",
+  "manifest": {
+    "python": {
+      "version": "3.14.10",
+      "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+      "sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+    },
+    "ffmpeg": {
+      "build": "2026-10-15-git-afead44165",
+      "files": {
+        "ffmpeg.exe": "8713cce775e98fc09ed7c3cc5c21f10a6a9170561ce4943aa9d40bcc968c4bf4",
+        "ffplay.exe": "a939aa40ed13d56f194899a1259d58574a9ad5bc40e3159623f6d2abd7d87c32",
+        "ffprobe.exe": "377375905347c87de3d8fce4232d2f84ba12efd4f2d21ab9edb7633ae3494ffe"
+      }
+    },
+    "tests": {
+      "panel_manifest_tests": 23,
+      "portable_health": "passed",
+      "relocation": "passed",
+      "setup": "dry-run only",
+      "system_python_required": false,
+      "system_ffmpeg_required": false
+    },
+    "limits": "Optional engines and weights require separate setup. Clean-machine Premiere acceptance remains."
+  }
+}
