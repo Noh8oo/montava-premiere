@@ -488,7 +488,7 @@ function setJobActionsLocked(locked) {
       btn.disabled = true;
       btn.setAttribute("aria-disabled", "true");
       btn.dataset.jobLocked = "true";
-      btn.title = t("uxp.status.job_running_action_title", "Another OpenCut job is running. Wait for it to finish or cancel it first.");
+      btn.title = t("uxp.status.job_running_action_title", "Another Montava job is running. Wait for it to finish or cancel it first.");
     });
     syncQuickActionButtons();
     return;
@@ -1283,7 +1283,7 @@ const PProBridge = (() => {
       const beforeTree = context.root ? await _walkProjectTree(context.root) : [];
       await context.proj.importFiles([outputPath]);
       const normalized = String(outputPath).replace(/\\/g, "/");
-      const filename = normalized.split("/").pop() || "OpenCut Interchange.xml";
+      const filename = normalized.split("/").pop() || "Montava Interchange.xml";
       const sequenceName = filename.replace(/\.[^.]+$/, "");
       const afterTree = context.root ? await _walkProjectTree(context.root) : [];
       const canVerify = Boolean(context.root);
@@ -1905,7 +1905,7 @@ const PProBridge = (() => {
         seq,
         startTick,
         endTick,
-        "OpenCut set subsequence range",
+        "Montava set subsequence range",
       );
       if (!rangeSet.ok) {
         operationResult = { ok: false, reason: "Premiere did not accept the sequence in/out range actions." };
@@ -1943,7 +1943,7 @@ const PProBridge = (() => {
             seq,
             originalRange.inPoint,
             originalRange.outPoint,
-            "OpenCut restore sequence range",
+            "Montava restore sequence range",
           );
           const restoredRange = await _readSequenceRange(seq);
           restoration = {
@@ -2719,7 +2719,7 @@ function updateCaptionsWorkspaceSummary() {
       "error",
       t(
         "uxp.captions.runtime.reconnect_backend",
-        "Reconnect the local OpenCut backend before running transcript, chapter, or repeat jobs."
+        "Reconnect the local Montava backend before running transcript, chapter, or repeat jobs."
       ),
       "error"
     );
@@ -2727,7 +2727,7 @@ function updateCaptionsWorkspaceSummary() {
       setTextAndTitle(
         "captionsOutputValue",
         t("uxp.captions.runtime.waiting_on_backend", "Waiting on backend"),
-        t("uxp.captions.runtime.waiting_on_backend_title", "Reconnect the local OpenCut backend to generate transcript output.")
+        t("uxp.captions.runtime.waiting_on_backend_title", "Reconnect the local Montava backend to generate transcript output.")
       );
     }
   } else if (!hasSource) {
@@ -3434,9 +3434,9 @@ function updateWorkspaceOverview(tabId) {
       kickerKey: "uxp.guide.backend_offline_kicker",
       kicker: "Backend offline",
       titleKey: "uxp.guide.backend_offline_title",
-      title: "Start the OpenCut backend to begin processing.",
+      title: "Start the Montava backend to begin processing.",
       textKey: "uxp.guide.backend_offline_text",
-      text: "Run Start-OpenCut.bat (from the installer) or open a terminal and run: python -m opencut.server. Keep the terminal open while using the panel. The Live Updates Bridge in Settings is optional and not required for the panel to work.",
+      text: "Run Start-Montava.bat (from the installer) or open a terminal and run: python -m opencut.server. Keep the terminal open while using the panel. The Live Updates Bridge in Settings is optional and not required for the panel to work.",
       state: "error",
       action: "refresh-backend",
       actionLabelKey: "uxp.guide.refresh_backend",
@@ -3449,7 +3449,7 @@ function updateWorkspaceOverview(tabId) {
       titleKey: "uxp.guide.choose_media_title",
       title: "Choose one active shot to unlock this workspace.",
       textKey: "uxp.guide.choose_media_text",
-      text: "OpenCut keeps the current clip in sync across Cut, Captions, Audio, and Video so you can move through the edit without repeated setup.",
+      text: "Montava keeps the current clip in sync across Cut, Captions, Audio, and Video so you can move through the edit without repeated setup.",
       state: "warning",
       action: "choose-clip",
       actionLabelKey: "uxp.workspace.choose_media",
@@ -4429,7 +4429,7 @@ async function runTranscribe() {
     "working",
     t(
       "uxp.captions.runtime.transcribing_status",
-      "Transcribing the selected clip. OpenCut will keep the last review output visible until this pass finishes."
+      "Transcribing the selected clip. Montava will keep the last review output visible until this pass finishes."
     ),
     "working",
     clipPath
@@ -5316,7 +5316,7 @@ async function applyTimelineCutsViaInterchange(cutsToApply) {
   const exported = await BackendClient.post("/timeline/export-premiere-interchange", {
     filepath: sourcePath,
     cuts: cutsToApply,
-    sequence_name: t("uxp.timeline.runtime.interchange_sequence_name", "OpenCut Timeline Interchange"),
+    sequence_name: t("uxp.timeline.runtime.interchange_sequence_name", "Montava Timeline Interchange"),
   });
   if (!exported.ok || !exported.data?.output_path) {
     return {
@@ -5373,7 +5373,7 @@ async function applyTimelineCuts(cuts) {
             t("uxp.timeline.runtime.interchange_imported_title", "Timeline interchange imported"),
             "success",
             formatI18n("uxp.timeline.runtime.interchange_imported_detail", "Imported {count} requested cuts as one linked timeline.", { count: cutsToApply.length }),
-            result.outputPath || t("uxp.timeline.runtime.interchange_sequence_name", "OpenCut Timeline Interchange"),
+            result.outputPath || t("uxp.timeline.runtime.interchange_sequence_name", "Montava Timeline Interchange"),
             formatI18n("uxp.timeline.runtime.interchange_imported_short", "{count} requested cuts imported", { count: cutsToApply.length })
           );
         } else {
@@ -6782,7 +6782,7 @@ async function loadInterruptedProxyRecovery() {
 
 async function checkConnection({ rescan = false, background = false } = {}) {
   if (rescan) {
-    UIController.setStatus(t("uxp.status.scanning_backend_ports", "Scanning OpenCut backend ports…"), "working");
+    UIController.setStatus(t("uxp.status.scanning_backend_ports", "Scanning Montava backend ports…"), "working");
     await refreshBackendBaseUrl();
   }
 
@@ -6811,11 +6811,11 @@ async function checkConnection({ rescan = false, background = false } = {}) {
 
   const wasAlive = _lastConnectionState;
   if (alive) {
-    UIController.setStatus(t("uxp.status.backend_connected", "OpenCut backend connected."), "success");
+    UIController.setStatus(t("uxp.status.backend_connected", "Montava backend connected."), "success");
     UIController.setStatusRight(`v${VERSION}`);
   } else {
     UIController.setStatus(
-      t("uxp.status.backend_offline", "OpenCut backend offline. Start the local service to run jobs."),
+      t("uxp.status.backend_offline", "Montava backend offline. Start the local service to run jobs."),
       "error"
     );
     UIController.setStatusRight("");
@@ -6831,12 +6831,12 @@ async function checkConnection({ rescan = false, background = false } = {}) {
           btn.disabled = true;
           btn.dataset.backendLocked = "true";
           btn.setAttribute("aria-disabled", "true");
-          btn.title = t("uxp.status.backend_offline_action_title", "Start or reconnect the OpenCut backend before running this action.");
+          btn.title = t("uxp.status.backend_offline_action_title", "Start or reconnect the Montava backend before running this action.");
         } else if (btn.dataset.jobLocked === "true") {
           // A running job owns this button: clear the backend lock but keep
           // it disabled with the job-lock title until the job finishes.
           delete btn.dataset.backendLocked;
-          btn.title = t("uxp.status.job_running_action_title", "Another OpenCut job is running. Wait for it to finish or cancel it first.");
+          btn.title = t("uxp.status.job_running_action_title", "Another Montava job is running. Wait for it to finish or cancel it first.");
         } else {
           btn.disabled = false;
           if (btn.dataset.backendLocked === "true") {
@@ -7541,7 +7541,7 @@ async function sendChatMessage() {
     if (history) {
       const replyDiv = document.createElement("div");
       replyDiv.className = "oc-chat-assistant";
-      replyDiv.textContent = formatI18n("uxp.runtime.chat_opencut_prefix", "OpenCut: {reply}", { reply });
+      replyDiv.textContent = formatI18n("uxp.runtime.chat_opencut_prefix", "Montava: {reply}", { reply });
       history.appendChild(replyDiv);
       history.scrollTop = history.scrollHeight;
     }
@@ -8098,14 +8098,14 @@ async function uxpLoadEngines() {
 
   const r = await BackendClient.get("/engines");
   if (!r.ok || !r.data?.engines) {
-    setTextAndTitle("settingsEngineDefaultsValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.engine_defaults_unavailable_title", "OpenCut could not load automatic engine routing coverage."));
-    setTextAndTitle("settingsEnginePinnedValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.engine_pinned_unavailable_title", "OpenCut could not load pinned engine preferences."));
+    setTextAndTitle("settingsEngineDefaultsValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.engine_defaults_unavailable_title", "Montava could not load automatic engine routing coverage."));
+    setTextAndTitle("settingsEnginePinnedValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.engine_pinned_unavailable_title", "Montava could not load pinned engine preferences."));
     setTextAndTitle("settingsEngineCoverageValue", t("uxp.settings.refresh_needed", "Refresh needed"), t("uxp.settings.engine_refresh_needed_title", "Refresh availability after the backend reconnects."));
     setSettingsStatus("settingsEngineStatus", t("uxp.settings.engine_availability_failed", "Engine availability could not be loaded. Refresh the backend, then try again."), "error");
     grid.innerHTML = `
       <div class="oc-empty-state oc-empty-state-inline">
         <div class="oc-empty-state-kicker">${UIController.escapeHtml(t("uxp.settings.engine_data_unavailable", "Engine data unavailable"))}</div>
-        <p>${UIController.escapeHtml(t("uxp.settings.engine_data_unavailable_hint", "OpenCut could not load engine availability right now. Refresh the backend and try again."))}</p>
+        <p>${UIController.escapeHtml(t("uxp.settings.engine_data_unavailable_hint", "Montava could not load engine availability right now. Refresh the backend and try again."))}</p>
       </div>`;
     syncCommandCenterSettings();
     return;
@@ -8375,7 +8375,7 @@ async function uxpLoadMigrationRisk() {
           <div class="oc-empty-state-kicker">${UIController.escapeHtml(t("uxp.settings.migration_dashboard_empty", "Migration data empty"))}</div>
           <p>${UIController.escapeHtml(t("uxp.settings.migration_dashboard_empty_hint", "The generated migration dashboard did not contain host-action rows."))}</p>
         </div>`;
-      setSettingsStatus("settingsMigrationStatus", t("uxp.settings.migration_dashboard_empty_status", "Migration data isn't available in this build. Reinstall or update OpenCut."), "warning");
+      setSettingsStatus("settingsMigrationStatus", t("uxp.settings.migration_dashboard_empty_status", "Migration data isn't available in this build. Reinstall or update Montava."), "warning");
       return;
     }
 
@@ -8449,15 +8449,15 @@ async function uxpLoadMigrationRisk() {
     const status = routeGate.passes ? hostStatus : `${hostStatus} ${routeStatus}`;
     setSettingsStatus("settingsMigrationStatus", status, routeGate.passes && !fallback && !partial && !highRisk ? "success" : "warning");
   } catch (e) {
-    setTextAndTitle("settingsMigrationDirectValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.migration_direct_unavailable_title", "OpenCut could not load the generated UXP migration dashboard."));
-    setTextAndTitle("settingsMigrationFallbackValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.migration_fallback_unavailable_title", "OpenCut could not load CEP fallback count."));
-    setTextAndTitle("settingsMigrationRiskValue", t("uxp.settings.refresh_needed", "Refresh needed"), t("uxp.settings.migration_refresh_needed_title", "Refresh after reinstalling or updating OpenCut."));
-    setTextAndTitle("settingsMigrationRouteValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.route_coverage_unavailable_title", "OpenCut could not load CEP and UXP route coverage."));
-    setSettingsStatus("settingsMigrationStatus", t("uxp.settings.migration_dashboard_unavailable_status", "Migration data couldn't be loaded. Reinstall or update OpenCut, then refresh."), "error");
+    setTextAndTitle("settingsMigrationDirectValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.migration_direct_unavailable_title", "Montava could not load the generated UXP migration dashboard."));
+    setTextAndTitle("settingsMigrationFallbackValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.migration_fallback_unavailable_title", "Montava could not load CEP fallback count."));
+    setTextAndTitle("settingsMigrationRiskValue", t("uxp.settings.refresh_needed", "Refresh needed"), t("uxp.settings.migration_refresh_needed_title", "Refresh after reinstalling or updating Montava."));
+    setTextAndTitle("settingsMigrationRouteValue", t("uxp.settings.unavailable", "Unavailable"), t("uxp.settings.route_coverage_unavailable_title", "Montava could not load CEP and UXP route coverage."));
+    setSettingsStatus("settingsMigrationStatus", t("uxp.settings.migration_dashboard_unavailable_status", "Migration data couldn't be loaded. Reinstall or update Montava, then refresh."), "error");
     grid.innerHTML = `
       <div class="oc-empty-state oc-empty-state-inline">
         <div class="oc-empty-state-kicker">${UIController.escapeHtml(t("uxp.settings.migration_data_unavailable", "Migration data unavailable"))}</div>
-        <p>${UIController.escapeHtml(t("uxp.settings.migration_data_unavailable_hint", "OpenCut could not load the bundled UXP migration dashboard right now."))}</p>
+        <p>${UIController.escapeHtml(t("uxp.settings.migration_data_unavailable_hint", "Montava could not load the bundled UXP migration dashboard right now."))}</p>
       </div>`;
   }
 }
@@ -8749,7 +8749,7 @@ async function uxpLoadPluginTrust() {
     setSettingsStatus("settingsPluginTrustStatus", t("uxp.settings.plugin_trust_unavailable", "Plugin trust could not be loaded. Reconnect the backend, then refresh."), "error");
     grid.innerHTML = `<div class="oc-empty-state oc-empty-state-inline">
       <div class="oc-empty-state-kicker">${UIController.escapeHtml(t("uxp.settings.plugin_trust_unavailable_title", "Plugin trust unavailable"))}</div>
-      <p>${UIController.escapeHtml(t("uxp.settings.plugin_trust_unavailable_hint", "OpenCut could not read plugin locks, quarantine, or marketplace cache right now."))}</p>
+      <p>${UIController.escapeHtml(t("uxp.settings.plugin_trust_unavailable_hint", "Montava could not read plugin locks, quarantine, or marketplace cache right now."))}</p>
     </div>`;
     return;
   }
@@ -9182,7 +9182,7 @@ async function initApp() {
       label: "Import reviewed editing artifact",
       clipPath: document.getElementById("clipPathVideo")?.value || "",
       preview: {settings: {artifact: path}},
-    }, () => timeline ? PProBridge.importTimelineInterchange(path) : PProBridge.importFiles([path], "OpenCut Editing")),
+    }, () => timeline ? PProBridge.importTimelineInterchange(path) : PProBridge.importFiles([path], "Montava Editing")),
   });
   await UxpSettingsController.initSettingsIO();
   await UxpSettingsController.initSupportIO();
@@ -9223,7 +9223,7 @@ async function initApp() {
     await loadInterruptedProxyRecovery();
     await loadCaptionStyleCatalog({ silent: true });
     await loadLlmSettings();
-    UIController.showToast(t("uxp.status.backend_connected", "OpenCut backend connected."), "success");
+    UIController.showToast(t("uxp.status.backend_connected", "Montava backend connected."), "success");
 
     // Auto-connect WebSocket for real-time progress
     void uxpWsConnect();
@@ -9294,7 +9294,7 @@ async function initApp() {
   // -------------------------------------------------------------
   initCaptionDisplaySettingsCard();
 
-  console.log("[OpenCut UXP] Ready.");
+  console.log("[Montava UXP] Ready.");
 }
 
 // =============================================================
@@ -10223,5 +10223,5 @@ function initCaptionDisplaySettingsCard() {
 // Bootstrap
 bootstrapApplication(initApp, (err) => {
   UXPThemeSync.dispose();
-  console.error("[OpenCut UXP] Init error:", err);
+  console.error("[Montava UXP] Init error:", err);
 });

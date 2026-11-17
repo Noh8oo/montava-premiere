@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OpenCut</title>
+    <title>Montava</title>
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB6ElEQVR4nMWXUU4CMRCG/5nsBSQrmCgiGM/gITiGb8aoT8YoMb6qxMTEB/UcchsJECNqqGcYH7aF0i24xWXpy26myXzt/PO3u7R3MIKQAAQI6ycBYEmeU3EBWM+TQBhO3OTR8wQnns4feSZlyXCy83PBcIBF7PxcMNzkFxPnFcBNXIQALrLhfHFeJXxSgRXBQeK64H/wr8sahcCFYbsgh50jDG65IDv843pLufDPi+3O13mtIyKv32e1Tla4kIBDdw4Aw6uqGraqykA2bgZN2CMjXBjg4LJbw0C+z3eo0u433fhfcExckF3z1E4JKN/1RAgo3yeLGJ3WO/Pg0O/aBYENZ1fA03DrD72kEnPgjgvCut2Myu0g9nX76KSuAOyro4bylX16UYJoEatN79DR3Bo/h7sKANZe3mKxym7nj0JPOACotPuxD66O68peQOm5G7uau/mj4OPVaO+x2hj81I1d/X1wIQFttt6TqzGns91ntVlwEIjzvFgC4bYL8oXP09yVmxeBq9MGuXCZY7VZcOuLKHDncCHZGi4tt5i7IKzspceuLKq5DdcVKFZzN39UVLe78LEEq4DDHFw0+S+gIsuu85PlAkkWEQAPsdosOFgQOZME/ceyLM1tuL4NU2VPHTJ5aj4VZ+AX8o+DeqiKjVUAAAAASUVORK5CYII=">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="command-center-tokens.css">
@@ -25,7 +25,7 @@
                     <path d="M4 2.5a3 3 0 00-1.76 5.43L7.33 11l-5.09 3.07A3 3 0 104.8 19.5a3 3 0 001.76-5.43L8.93 12.6 16.5 17V5L8.93 9.4 6.56 7.93A3 3 0 004 2.5z" fill="var(--quiet-blue)"></path>
                 </svg>
                 <div class="brand-copy">
-                    <span class="logo-text" translate="no">OpenCut</span>
+                    <span class="logo-text" translate="no">Montava</span>
                     <span class="brand-meta" data-i18n="brand.meta">Editorial Suite</span>
                 </div>
             </div>
@@ -73,7 +73,7 @@
             <div class="content-header">
                 <div class="content-header-copy">
                     <div class="content-kicker-row">
-                        <span class="content-kicker" translate="no">OpenCut Studio</span>
+                        <span class="content-kicker" translate="no">Montava Studio</span>
                         <span class="workspace-chip" id="workspaceClipStatus" aria-live="polite" title="Choose a clip or drop media to start" data-i18n="workspace.clip_choose" data-i18n-title="workspace.choose_clip_title">Choose media to begin</span>
                     </div>
                     <div class="content-title-stack">
@@ -146,7 +146,7 @@
         <main class="main" id="mainContent" tabindex="-1" role="main">
             <div class="server-status-banner hidden" id="serverStatusBanner">
                 <span id="serverStatusMsg" data-i18n="conn.reconnecting">Backend disconnected. Reconnecting…</span>
-                <span class="server-status-hint" id="serverStatusHint" data-i18n="conn.start_hint">Start the backend with Start-OpenCut.bat, or run: python -m opencut.server</span>
+                <span class="server-status-hint" id="serverStatusHint" data-i18n="conn.start_hint">Start the backend with Start-Montava.bat, or run: python -m opencut.server</span>
             </div>
 
             <section class="workspace-stage" id="workspaceStage" aria-labelledby="workspaceStageTitle">
@@ -195,7 +195,7 @@
                         </button>
                     </div>
                 </div>
-                <div class="workspace-stage-grid" role="list" aria-label="How OpenCut fits the workflow" data-i18n-aria-label="workspace.workflow_region">
+                <div class="workspace-stage-grid" role="list" aria-label="How Montava fits the workflow" data-i18n-aria-label="workspace.workflow_region">
                     <article class="workspace-stage-card" role="listitem">
                         <span class="workspace-stage-card-icon" aria-hidden="true">
                             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.25A2.25 2.25 0 0 1 5.25 4h3.32l1.43 1.5h4.75A2.25 2.25 0 0 1 17 7.75v6A2.25 2.25 0 0 1 14.75 16H5.25A2.25 2.25 0 0 1 3 13.75z"/></svg>
@@ -577,7 +577,7 @@
                         <button type="button" class="btn-primary" id="runFullBtn" disabled data-i18n="cut.full_run">Run Full Pipeline</button>
                         <div class="cleanup-chain-review hidden" id="cleanupChainReview" role="region" aria-live="polite" aria-labelledby="cleanupChainReviewTitle">
                             <div class="card-title" id="cleanupChainReviewTitle" data-i18n="cleanup_chain.review_title">Magic Cleanup Review</div>
-                            <p class="card-desc" id="cleanupChainReviewSummary" data-i18n="cleanup_chain.review_hint">Review every proposed cleanup step before OpenCut writes an artifact or changes Premiere.</p>
+                            <p class="card-desc" id="cleanupChainReviewSummary" data-i18n="cleanup_chain.review_hint">Review every proposed cleanup step before Montava writes an artifact or changes Premiere.</p>
                             <div class="cleanup-chain-steps" id="cleanupChainSteps"></div>
                             <button type="button" class="btn-primary hidden" id="applyCleanupChainBtn" data-i18n="cleanup_chain.apply">Apply Reviewed Cleanup</button>
                         </div>
@@ -741,36 +741,36 @@
                     <div class="caption-display-grid">
                         <div class="form-group">
                             <label for="capDispFont" data-i18n="forms.font">Font</label>
-                            <select id="capDispFont" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispFont" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                         <div class="form-group">
                             <label for="capDispSize" data-i18n="captions.display_size">Size</label>
-                            <select id="capDispSize" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispSize" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                         <div class="form-group">
                             <label for="capDispTextColor" data-i18n="captions.display_text_color">Text Color</label>
-                            <select id="capDispTextColor" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispTextColor" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                         <div class="form-group">
                             <label for="capDispTextOpacity" data-i18n="captions.display_text_opacity">Text Opacity</label>
-                            <select id="capDispTextOpacity" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispTextOpacity" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                         <div class="form-group">
                             <label for="capDispBgColor" data-i18n="captions.display_background_color">Background Color</label>
-                            <select id="capDispBgColor" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispBgColor" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                         <div class="form-group">
                             <label for="capDispBgOpacity" data-i18n="captions.display_background_opacity">Background Opacity</label>
-                            <select id="capDispBgOpacity" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispBgOpacity" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                         <div class="form-group">
                             <label for="capDispEdge" data-i18n="captions.display_edge_style">Edge Style</label>
-                            <select id="capDispEdge" disabled title="Start or reconnect the local OpenCut backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
+                            <select id="capDispEdge" disabled title="Start or reconnect the local Montava backend service" data-i18n-title="workspace.status_reconnect_title"><option value="" data-i18n="palette.unavailable">Unavailable</option></select>
                         </div>
                     </div>
                     <div class="btn-row">
-                        <button type="button" class="btn-primary btn-sm" id="capDispPreviewBtn" disabled title="Start or reconnect the local OpenCut backend service" data-i18n="captions.display_preview_action" data-i18n-title="workspace.status_reconnect_title">Preview</button>
-                        <button type="button" class="btn-secondary btn-sm" id="capDispResetBtn" disabled title="Start or reconnect the local OpenCut backend service" data-i18n="captions.display_reset_action" data-i18n-title="workspace.status_reconnect_title">Reset Defaults</button>
+                        <button type="button" class="btn-primary btn-sm" id="capDispPreviewBtn" disabled title="Start or reconnect the local Montava backend service" data-i18n="captions.display_preview_action" data-i18n-title="workspace.status_reconnect_title">Preview</button>
+                        <button type="button" class="btn-secondary btn-sm" id="capDispResetBtn" disabled title="Start or reconnect the local Montava backend service" data-i18n="captions.display_reset_action" data-i18n-title="workspace.status_reconnect_title">Reset Defaults</button>
                     </div>
                     <div class="hint caption-display-status" id="capDispStatus" role="status" aria-live="polite" data-i18n="captions.display_loading_tokens">Loading tokens…</div>
                     <div class="caption-display-preview" id="capDispPreviewBox" hidden>
@@ -3548,7 +3548,7 @@
                             <span class="oc-inline-value" id="settingsEngineSummary" data-i18n="engines.settings_refresh_label">Refresh availability</span>
                         </div>
                     </div>
-                    <div class="oc-status-line" id="settingsOverviewStatus" data-state="working" role="status" aria-live="polite" data-i18n="settings.studio_environment_checking">OpenCut is checking the local studio environment.</div>
+                    <div class="oc-status-line" id="settingsOverviewStatus" data-state="working" role="status" aria-live="polite" data-i18n="settings.studio_environment_checking">Montava is checking the local studio environment.</div>
                 </section>
 
                 <!-- Wave H — Commercial Parity & Content-Creator Polish (v1.25.0) -->
@@ -3758,7 +3758,7 @@
 
                 <section class="card">
                     <div class="card-header"><div class="card-title" data-i18n="settings.preferences">Preferences</div></div>
-                    <p class="card-desc" data-i18n="settings.preferences_desc">These defaults shape how OpenCut imports, opens, and stores results unless a tool overrides them.</p>
+                    <p class="card-desc" data-i18n="settings.preferences_desc">These defaults shape how Montava imports, opens, and stores results unless a tool overrides them.</p>
                     <div class="checkbox-row">
                         <input type="checkbox" id="settingsAutoImport" checked>
                         <label for="settingsAutoImport" data-i18n="settings.auto_import">Auto-import sequence after processing</label>
@@ -3905,7 +3905,7 @@
                             <span class="btn-label" data-i18n="common.refresh">Refresh</span>
                         </button>
                     </div>
-                    <p class="card-desc" data-i18n="settings.ai_models_desc">Review the local checkpoints and model assets OpenCut can access on this machine.</p>
+                    <p class="card-desc" data-i18n="settings.ai_models_desc">Review the local checkpoints and model assets Montava can access on this machine.</p>
                     <div class="model-list" id="modelList" aria-live="polite" aria-label="Installed AI models" data-i18n-aria-label="models.installed_aria">
                         <div class="hint" data-i18n="models.refresh_hint">Press Refresh above to detect installed AI models.</div>
                     </div>
@@ -3926,7 +3926,7 @@
                             <span class="btn-label" data-i18n="engines.settings_refresh_label">Refresh availability</span>
                         </button>
                     </div>
-                    <p class="card-desc" data-i18n="engines.settings_desc">Choose which engine OpenCut should favor for each editing domain. Leave a domain on Auto to keep the best available engine selected for this machine.</p>
+                    <p class="card-desc" data-i18n="engines.settings_desc">Choose which engine Montava should favor for each editing domain. Leave a domain on Auto to keep the best available engine selected for this machine.</p>
                     <div id="engineRegistryGrid" class="dep-grid">
                         <div class="hint" data-i18n="engines.settings_empty_hint">Refresh availability to load engine options for this machine.</div>
                     </div>
@@ -4030,7 +4030,7 @@
                         <div class="card-title" id="updateNoticeTitle" data-i18n="settings.update_title">Updates</div>
                         <span class="settings-value settings-status-pill" id="updateStatusText" data-state="working" data-i18n="settings.update_checking">Checking…</span>
                     </div>
-                    <p class="card-desc" id="updateSummary" role="status" aria-live="polite" data-i18n="settings.update_checking_summary">Checking GitHub for the latest OpenCut release.</p>
+                    <p class="card-desc" id="updateSummary" role="status" aria-live="polite" data-i18n="settings.update_checking_summary">Checking GitHub for the latest Montava release.</p>
                     <div class="settings-row">
                         <span class="settings-label" data-i18n="settings.update_current">Current</span>
                         <span class="settings-value" id="updateCurrentVersion">1.55.1</span>
@@ -4056,7 +4056,7 @@
                 </section>
 
                 <section class="card">
-                    <div class="card-header"><div class="card-title" data-i18n="settings.about">About OpenCut</div></div>
+                    <div class="card-header"><div class="card-title" data-i18n="settings.about">About Montava</div></div>
                     <div class="settings-row">
                         <span class="settings-label" data-i18n="settings.version">Version</span>
                         <span class="settings-value">1.55.1</span>

@@ -1148,7 +1148,7 @@
         var lines = [
             t("destructive.affected_count", "Affected items: {count}").replace("{count}", records.length),
             plan.reversible
-                ? t("destructive.reversible", "Recovery: This action can be restored from OpenCut's tombstones.")
+                ? t("destructive.reversible", "Recovery: This action can be restored from Montava's tombstones.")
                 : t("destructive.irreversible", "Recovery: This action is permanent and cannot be undone.")
         ];
         var visibleCount = Math.min(records.length, 12);
@@ -2327,13 +2327,13 @@
         },
         importFiles: function (paths, bin, cb) {
             var pathsJson = JSON.stringify(paths);
-            jsx("importFilesToProject('" + escSingleQuote(pathsJson) + "', \"" + escPath(bin || t("premiere.bin_output", "OpenCut Output")) + "\")", cb);
+            jsx("importFilesToProject('" + escSingleQuote(pathsJson) + "', \"" + escPath(bin || t("premiere.bin_output", "Montava Output")) + "\")", cb);
         },
         importCaptions: function (path, cb) {
             jsx('importCaptions("' + escPath(path) + '")', cb);
         },
         importFile: function (path, bin, cb) {
-            jsx('importFileToProject("' + escPath(path) + '", "' + escPath(bin || t("premiere.bin_output", "OpenCut Output")) + '")', cb);
+            jsx('importFileToProject("' + escPath(path) + '", "' + escPath(bin || t("premiere.bin_output", "Montava Output")) + '")', cb);
         },
         autoImport: function (path, type) {
             if (!cs || typeof cs.evalScript !== "function") return; jsx('autoImportResult("' + escPath(path) + '", "' + escPath(type || "output") + '")', function (result) { OpenCutHostWriteVerification.parse(result, { action: "autoImportResult" }, t, showToast); });
@@ -2395,7 +2395,7 @@
     // F389: `cs` is null here; evalScript must be jsx(), which resolves on call.
     var bootstrapTokenLoader = OpenCutPanelBootstrapToken.createBootstrapTokenLoader({
         evalScript: jsx,
-        onWarn: function (reason) { console.warn("OpenCut panel bootstrap:", reason); },
+        onWarn: function (reason) { console.warn("Montava panel bootstrap:", reason); },
         onReady: function () { backendClient.refreshCsrfToken(function () {}); }
     });
 
@@ -2745,7 +2745,7 @@
             showToast(t("toast.refreshing_media", "Refreshing Premiere project media…"), "info");
             _projectMediaRetryNoticeShown = true;
         }
-        console.warn("[OpenCut] Retrying project media scan in " + delay + "ms:", reason || "pending");
+        console.warn("[Montava] Retrying project media scan in " + delay + "ms:", reason || "pending");
         _projectMediaRetryTimer = setTimeout(function () {
             _projectMediaRetryTimer = null;
             scanProjectMedia();
@@ -2761,7 +2761,7 @@
     function applyProjectMediaScanData(data) {
         if (!data || typeof data !== "object") return false;
         if (data.error) {
-            console.warn("[OpenCut] getProjectMedia error:", data.error);
+            console.warn("[Montava] getProjectMedia error:", data.error);
             if (!scheduleProjectMediaRetry(data.error) && !projectMedia.length) {
                 setProjectMediaPlaceholder(t("media.load_failed", "Couldn't load Premiere project media"));
             }
@@ -3429,7 +3429,7 @@
                 el.workspaceStageStatus.textContent = t("workspace.status_reconnect", "Reconnect backend");
                 el.workspaceStageStatus.title = t(
                     "workspace.status_reconnect_title",
-                    "Start or reconnect the local OpenCut backend service"
+                    "Start or reconnect the local Montava backend service"
                 );
             } else if (selectedPath) {
                 el.workspaceStageStatus.textContent = t("workspace.status_source_ready", "Source ready");
@@ -4250,7 +4250,7 @@
         if (jobRuntime.isBusy()) {
             showAlert(t(
                 "progress.busy",
-                "OpenCut is already processing another task. Stop the active run or wait for it to finish first."
+                "Montava is already processing another task. Stop the active run or wait for it to finish first."
             ));
             runStartJobErrorHook(opts, { reason: "busy" });
             return false;
@@ -4415,27 +4415,27 @@
             if (statusMatch && statusMatch[1] === "404") {
                 return t(
                     "error.route_not_found",
-                    "OpenCut couldn't find the local route for that action. Refresh the panel or restart the backend from Settings."
+                    "Montava couldn't find the local route for that action. Refresh the panel or restart the backend from Settings."
                 );
             }
             if (statusMatch && statusMatch[1].charAt(0) === "5") {
                 return t(
                     "error.backend_problem",
-                    "OpenCut hit a local backend problem while handling that request. Try again or review the logs in Settings."
+                    "Montava hit a local backend problem while handling that request. Try again or review the logs in Settings."
                 );
             }
-            return t("error.request_retry", "OpenCut couldn't complete that request. Try again in a moment.");
+            return t("error.request_retry", "Montava couldn't complete that request. Try again in a moment.");
         }
         if (/ECONNREFUSED|ERR_CONNECTION_REFUSED|Failed to fetch|NetworkError|network request failed/i.test(text)) {
             return t(
                 "error.backend_unreachable",
-                "OpenCut couldn't reach the local backend. Restart it from Settings, then try again."
+                "Montava couldn't reach the local backend. Restart it from Settings, then try again."
             );
         }
         if (/another task is in progress/i.test(text)) {
             return t(
                 "progress.busy",
-                "OpenCut is already processing another task. Stop the active run or wait for it to finish first."
+                "Montava is already processing another task. Stop the active run or wait for it to finish first."
             );
         }
         if (/choose a clip|select a clip|select media|choose a source|select a source/i.test(text)) {
@@ -4444,13 +4444,13 @@
         if (/file not found|no such file/i.test(text)) {
             return t(
                 "error.source_missing",
-                "OpenCut couldn't find that source anymore. Re-select the clip or browse to it again."
+                "Montava couldn't find that source anymore. Re-select the clip or browse to it again."
             );
         }
         if (/permission|access denied|denied/i.test(text)) {
             return t(
                 "error.file_permission",
-                "OpenCut doesn't have permission to read or write that file. Check folder access, then try again."
+                "Montava doesn't have permission to read or write that file. Check folder access, then try again."
             );
         }
         if (/timed?\s*out|timeout/i.test(text)) {
@@ -4543,7 +4543,7 @@
             );
         }
         if (/connection|ECONNREFUSED|network/i.test(normalizedMsg)) {
-            return normalizedMsg + " \u2014 " + t("error.server_running", "Make sure the OpenCut backend is running.");
+            return normalizedMsg + " \u2014 " + t("error.server_running", "Make sure the Montava backend is running.");
         }
         return normalizedMsg;
     }
@@ -4663,7 +4663,7 @@
                     clipPath: selectedPath,
                     preview: { clips: selectedName ? [selectedName] : [], settings: { artifacts: outputPaths } }
                 }, function (cb) {
-                    PremiereBridge.importFiles(outputPaths, t("premiere.bin_stems", "OpenCut Stems"), cb);
+                    PremiereBridge.importFiles(outputPaths, t("premiere.bin_stems", "Montava Stems"), cb);
                 }, function (r) {
                     if (r.error) {
                         showAlert(replaceTemplateValue(t("toast.stem_import_error", "Stem import error: {error}"), "{error}", r.error));
@@ -4708,7 +4708,7 @@
                         clipPath: selectedPath,
                         preview: { clips: selectedName ? [selectedName] : [], settings: { artifact: outputPath } }
                     }, function (cb) {
-                        PremiereBridge.importFile(outputPath, t("premiere.bin_output", "OpenCut Output"), cb);
+                        PremiereBridge.importFile(outputPath, t("premiere.bin_output", "Montava Output"), cb);
                     }, function (r) {
                         if (r.error) {
                             showAlert(replaceTemplateValue(t("toast.import_error", "Import error: {error}"), "{error}", r.error));
@@ -4871,7 +4871,7 @@
         if (el.fillerBoundaryReviewSummary) {
             el.fillerBoundaryReviewSummary.textContent = t(
                 "cut.boundary_review_summary",
-                "{count} boundary or alignment result needs review before OpenCut changes the timeline."
+                "{count} boundary or alignment result needs review before Montava changes the timeline."
             ).replace("{count}", items.length);
         }
         el.fillerBoundaryReview.classList.remove("hidden");
@@ -7306,7 +7306,7 @@
     function workflowPreflightDetails(plan, name) {
         var preflight = plan && plan.preflight ? plan.preflight : {};
         var lines = [
-            t("workflow.preflight_title", "OpenCut preflighted {name}.").replace("{name}", name || t("workflow.custom_default", "Custom workflow")),
+            t("workflow.preflight_title", "Montava preflighted {name}.").replace("{name}", name || t("workflow.custom_default", "Custom workflow")),
             t("workflow.preflight_steps", "Steps: {count}").replace("{count}", (plan && plan.steps || []).length),
         ];
         var reasons = preflight.approval_reasons || [];
@@ -8528,7 +8528,7 @@
     }
 
     function loadCaptionDisplayTokens() {
-        var reconnectTitle = t("workspace.status_reconnect_title", "Start or reconnect the local OpenCut backend service");
+        var reconnectTitle = t("workspace.status_reconnect_title", "Start or reconnect the local Montava backend service");
         setCaptionDisplayControlsDisabled(true, reconnectTitle);
         setCaptionDisplayStatus(t("captions.display_loading_tokens", "Loading tokens…"), "working");
         api("GET", "/captions/display-settings/tokens", null, function (err, data) {
@@ -8566,7 +8566,7 @@
         backend: {
             label: t("settings.studio_backend_checking", "Checking…"),
             state: "working",
-            title: t("settings.studio_backend_checking_title", "Checking the local OpenCut backend.")
+            title: t("settings.studio_backend_checking_title", "Checking the local Montava backend.")
         },
         speech: {
             label: t("settings.studio_speech_checking", "Checking transcription…"),
@@ -8599,7 +8599,7 @@
             "settingsBackendPill",
             (_settingsStudioState.backend && _settingsStudioState.backend.label) || t("settings.studio_backend_checking", "Checking…"),
             (_settingsStudioState.backend && _settingsStudioState.backend.state) || "working",
-            (_settingsStudioState.backend && _settingsStudioState.backend.title) || t("settings.studio_backend_checking_title", "Checking the local OpenCut backend.")
+            (_settingsStudioState.backend && _settingsStudioState.backend.title) || t("settings.studio_backend_checking_title", "Checking the local Montava backend.")
         );
         setTextAndTitle(
             "settingsSpeechSummary",
@@ -8668,7 +8668,7 @@
             "backend",
             t("settings.studio_backend_offline", "Offline"),
             "error",
-            t("settings.studio_backend_offline_title", "Reconnect the local OpenCut backend to restore settings sync and processing.")
+            t("settings.studio_backend_offline_title", "Reconnect the local Montava backend to restore settings sync and processing.")
         );
         setStatusLine(
             "systemStatusLine",
@@ -8723,7 +8723,7 @@
                 el.whisperDeviceText.setAttribute("data-state", cpuMode ? "warning" : "idle");
                 el.whisperDeviceText.title = cpuMode
                     ? t("whisper.cpu_mode_title", "CPU mode is enabled for stability.")
-                    : t("whisper.gpu_preferred_title", "OpenCut will prefer GPU acceleration when available.");
+                    : t("whisper.gpu_preferred_title", "Montava will prefer GPU acceleration when available.");
             }
             setStatusLine(
                 "whisperStatusLine",
@@ -8794,7 +8794,7 @@
         }
 
         if (gpuData && gpuData.available === false) {
-            message = t("settings.system_no_gpu", "No GPU detected. OpenCut will fall back to CPU for heavier processing on {port}.")
+            message = t("settings.system_no_gpu", "No GPU detected. Montava will fall back to CPU for heavier processing on {port}.")
                 .replace("{port}", portLabel);
             setStatusLine("systemStatusLine", message, "warning", message);
             return;
@@ -8911,7 +8911,7 @@
             "backend",
             t("settings.backend_restarting_label", "Restarting"),
             "working",
-            t("settings.backend_restarting_title", "Restarting the local OpenCut backend.")
+            t("settings.backend_restarting_title", "Restarting the local Montava backend.")
         );
         api("POST", "/shutdown", {}, function () {
             // Backend will shut down, then auto-restart via launcher
@@ -10307,7 +10307,7 @@
         var xhr = new XMLHttpRequest();
         xhr.open("POST", BACKEND + "/preview/audio", true);
         xhr.setRequestHeader("Content-Type", "application/json");
-        if (csrfToken) xhr.setRequestHeader("X-OpenCut-Token", csrfToken);
+        if (csrfToken) xhr.setRequestHeader("X-Montava-Token", csrfToken);
         xhr.responseType = "blob";
         xhr.onload = function () {
             btn.disabled = false;
@@ -11922,7 +11922,7 @@
         }
         if (backendVersion &&
                 !PanelUtils.isVersionAtLeast(backendVersion, CHECKPOINT_MIN_BACKEND_VERSION)) {
-            var versionError = "backend v" + backendVersion + " is too old; OpenCut v" +
+            var versionError = "backend v" + backendVersion + " is too old; Montava v" +
                 CHECKPOINT_MIN_BACKEND_VERSION + " or newer is required for recovery checkpoints";
             showAlert(replaceTemplateValue(t("journal.checkpoint_failed", "Could not create a recovery checkpoint: {error}. No Premiere changes were made."), "{error}", versionError));
             if (done) done({ error: versionError }, "", null);
@@ -12774,7 +12774,7 @@
         if (el.outputBrowserList) {
             el.outputBrowserList.innerHTML = buildEmptyHintMarkup(
                 t("output.checking_recent_title", "Checking recent outputs"),
-                t("output.checking_recent_body", "OpenCut is asking the local backend for rendered files."),
+                t("output.checking_recent_body", "Montava is asking the local backend for rendered files."),
                 "loading"
             );
         }
@@ -13159,7 +13159,7 @@
                             if (typeof initPresets === "function") initPresets();
                         });
                     } catch (ex) {
-                        showToast(t("settings.import_invalid_file", "This file doesn't contain valid OpenCut settings"), "error");
+                        showToast(t("settings.import_invalid_file", "This file doesn't contain valid Montava settings"), "error");
                     }
                 };
                 reader.readAsText(file);
@@ -15280,7 +15280,7 @@
             filepath: sourcePath,
             cuts: cutPlan,
             output_dir: projectFolder || "",
-            sequence_name: t("timeline.interchange_sequence_name", "OpenCut Timeline Interchange")
+            sequence_name: t("timeline.interchange_sequence_name", "Montava Timeline Interchange")
         }, function (exportErr, exportData) {
             if (exportErr || !exportData || exportData.error || !exportData.output_path) {
                 var exportMessage = (exportData && exportData.error) ||
@@ -15944,7 +15944,7 @@
             cs.evalScript("ocAddSequenceMarkers('" + escSingleQuote(payload) + "')", cb);
         }, function (r) {
             if (r.error) {
-                showAlert(replaceTemplateValue(t("captions.action_failed", "Couldn't finish that caption step. Check the clip is still where OpenCut expects it, then try again. {error}"), "{error}", r.error));
+                showAlert(replaceTemplateValue(t("captions.action_failed", "Couldn't finish that caption step. Check the clip is still where Montava expects it, then try again. {error}"), "{error}", r.error));
                 return;
             }
             showToast(t("captions.chapter_markers_added", "Added {count} chapter markers")
@@ -15976,7 +15976,7 @@
                 cs.evalScript("ocAddNativeCaptionTrack('" + escSingleQuote(payload) + "')", cb);
             }, function (r) {
                 if (r.error) {
-                    showAlert(replaceTemplateValue(t("captions.action_failed", "Couldn't finish that caption step. Check the clip is still where OpenCut expects it, then try again. {error}"), "{error}", r.error));
+                    showAlert(replaceTemplateValue(t("captions.action_failed", "Couldn't finish that caption step. Check the clip is still where Montava expects it, then try again. {error}"), "{error}", r.error));
                     return;
                 }
                 var importedCount = r.captions_added || segments.length;
@@ -16760,7 +16760,7 @@
                 var routeName = data.route.replace(/^\//, "");
                 showPanelConfirm({
                     title: t("nlp.execute_title", "Run matched command?"),
-                    message: t("nlp.execute_confirm", "OpenCut matched this instruction to {route}. Review the parsed route before running it on the selected clip.")
+                    message: t("nlp.execute_confirm", "Montava matched this instruction to {route}. Review the parsed route before running it on the selected clip.")
                         .replace("{route}", routeName),
                     detail: t("nlp.execute_confidence", "Confidence: {percent}%")
                         .replace("{percent}", safeFixed((data.confidence || 0) * 100, 0)),
@@ -17400,7 +17400,7 @@
                         label: "Import reviewed editing artifact", clipPath: selectedPath,
                         preview: {settings: {artifact: path}}}, function (cb) {
                         if (timeline) PremiereBridge.importXML(path, cb);
-                        else PremiereBridge.importFiles([path], "OpenCut Editing", cb);
+                        else PremiereBridge.importFiles([path], "Montava Editing", cb);
                     }, function (r) { resolve(Object.assign({}, r, {ok: !r.error})); });
                 });
             }
@@ -17920,7 +17920,7 @@
             initAudioPreviewButtons, initAssistant
         ];
         OpenCutBootstrap.runSteps(_featureInits, function (initErr, fi) {
-            console.error("[OpenCut] Feature init failed:", _featureInits[fi].name || fi, initErr);
+            console.error("[Montava] Feature init failed:", _featureInits[fi].name || fi, initErr);
         });
 
         // Preset file export/import buttons
@@ -18079,7 +18079,7 @@
                     var top = data.unseen[0];
                     if (!top || !top.tag) return;
                     showToast(
-                        t("toast.changelog_released", "OpenCut {tag} released. See GitHub.")
+                        t("toast.changelog_released", "Montava {tag} released. See GitHub.")
                             .replace("{tag}", top.tag),
                         "info"
                     );
@@ -18107,7 +18107,7 @@
                 }, function (desc) {
                     if (desc === null) return;
                     api("POST", "/system/issue-report/bundle", {
-                        title: t("issue.report_title", "OpenCut issue report from panel"),
+                        title: t("issue.report_title", "Montava issue report from panel"),
                         description: desc || "",
                         log_tail_lines: 200,
                         include_crash: true,
@@ -18194,7 +18194,7 @@
                                 if (publicChoice === null) return;
                                 api("POST", "/settings/gist/push", {
                                     files: files,
-                                    description: t("gist.export_description", "OpenCut presets export"),
+                                    description: t("gist.export_description", "Montava presets export"),
                                     public: publicChoice
                                 }, function (err, data) {
                                     if (err || !data || !data.html_url) {
@@ -18219,7 +18219,7 @@
             function gistPull() {
                 showPanelPrompt({
                     title: t("gist.pull_title", "Pull settings from gist"),
-                    message: t("gist.pull_message", "Paste a gist URL or ID. OpenCut will download the files into your local settings area for review."),
+                    message: t("gist.pull_message", "Paste a gist URL or ID. Montava will download the files into your local settings area for review."),
                     inputLabel: t("gist.pull_label", "Gist URL or ID"),
                     placeholder: t("gist.pull_prompt", "Paste gist URL or ID:"),
                     required: true,
@@ -18261,7 +18261,7 @@
             // --------------------------------------------------------------
             var ONBOARDING_STEPS = [
                 {
-                    title: function () { return t("onboarding.welcome_title", "Welcome to OpenCut"); },
+                    title: function () { return t("onboarding.welcome_title", "Welcome to Montava"); },
                     body: function () {
                         return t("onboarding.welcome_body", "Edit faster with local automation that keeps your media on this machine.");
                     }
@@ -18281,7 +18281,7 @@
                 {
                     title: function () { return t("onboarding.caption_title", "Caption + enhance"); },
                     body: function () {
-                        return t("onboarding.caption_body", "OpenCut keeps captions and stems local by default via faster-whisper and Demucs.");
+                        return t("onboarding.caption_body", "Montava keeps captions and stems local by default via faster-whisper and Demucs.");
                     }
                 },
                 {
@@ -18384,7 +18384,7 @@
                     role: "status"
                 }, [t(
                     "onboarding.unavailable_body",
-                    "OpenCut could not reach the local backend to load or save tour progress. Start or refresh the backend, then retry."
+                    "Montava could not reach the local backend to load or save tour progress. Start or refresh the backend, then retry."
                 )]));
                 var row = h("div", { className: "oc-onboarding-actions" }, []);
                 row.appendChild(h("button", {
@@ -18884,7 +18884,7 @@
             setTimeout(function () { WaveH.init(); }, 400);
         }
     }, function (error) {
-        console.error("[OpenCut] Panel bootstrap failed:", error);
+        console.error("[Montava] Panel bootstrap failed:", error);
     });
 
 })();

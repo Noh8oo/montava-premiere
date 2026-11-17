@@ -3328,7 +3328,7 @@
     "live_host_checks": "blocked_separate",
     "undeclared_capabilities": []
   },
-  "generated_at": "2026-11-09T21:31:40Z",
+  "generated_at": "2026-11-17T01:47:36Z",
   "host_bands": [
     {
       "api_version": 2,
@@ -3384,9 +3384,9 @@
   "package_drift": {
     "pinned_package_version": "26.3.0",
     "requires_live_premiere": false,
-    "snapshot_latest": "26.3.0",
+    "snapshot_latest": "27.0.0",
     "snapshot_path": "opencut/_generated/adobe_premierepro_versions.json",
-    "status": "in_sync"
+    "status": "drift"
   },
   "package_version": "26.3.0",
   "source_files": [

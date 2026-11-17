@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="uxp.document_title">OpenCut UXP</title>
+  <title data-i18n="uxp.document_title">Montava UXP</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="uxp-command-center-tokens.css">
   <link rel="stylesheet" href="uxp-command-center-layout.css">
@@ -20,7 +20,7 @@
         <svg class="oc-logo-mark" width="16" height="16" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4 2.5a3 3 0 00-1.76 5.43L7.33 11l-5.09 3.07A3 3 0 104.8 19.5a3 3 0 001.76-5.43L8.93 12.6 16.5 17V5L8.93 9.4 6.56 7.93A3 3 0 004 2.5z" fill="var(--accent)"/>
         </svg>
-        <span class="oc-logo" translate="no">OpenCut</span>
+        <span class="oc-logo" translate="no">Montava</span>
         <span class="oc-version" id="uxpHeaderVersion">v1.55.1</span>
       </div>
       <div class="oc-header-right">
@@ -113,7 +113,7 @@
     <main class="oc-content" id="mainContent">
       <section class="oc-workspace-overview" aria-labelledby="workspaceOverviewTitle" aria-label="Workspace overview" data-i18n-aria-label="uxp.workspace.overview_region">
         <div class="oc-workspace-copy">
-          <div class="oc-workspace-kicker" data-i18n="uxp.workspace.studio">OpenCut Studio</div>
+          <div class="oc-workspace-kicker" data-i18n="uxp.workspace.studio">Montava Studio</div>
           <h1 class="oc-workspace-title" id="workspaceOverviewTitle" data-i18n="uxp.workspace.cut_title">Cut &amp; Clean</h1>
           <p class="oc-workspace-subtitle" id="workspaceOverviewSubtitle" data-i18n="uxp.workspace.cut_subtitle">Reviewable cuts, fillers, and pacing.</p>
           <div class="oc-workspace-actions" role="group" aria-label="Workspace actions" data-i18n-aria-label="uxp.workspace.shortcuts">
@@ -136,7 +136,7 @@
           <div class="oc-workspace-guide-copy">
             <span class="oc-workspace-guide-kicker" id="workspaceGuideKicker" data-i18n="uxp.guide.choose_media_kicker">Choose media</span>
             <h2 class="oc-workspace-guide-title" id="workspaceGuideTitle" data-i18n="uxp.guide.choose_media_title">Choose one active shot to unlock this workspace.</h2>
-            <p class="oc-workspace-guide-text" id="workspaceGuideText" data-i18n="uxp.guide.choose_media_text">OpenCut keeps the current clip in sync across Cut, Captions, Audio, and Video so you can move through the edit without repeated setup.</p>
+            <p class="oc-workspace-guide-text" id="workspaceGuideText" data-i18n="uxp.guide.choose_media_text">Montava keeps the current clip in sync across Cut, Captions, Audio, and Video so you can move through the edit without repeated setup.</p>
           </div>
           <button type="button" class="oc-btn oc-btn-secondary oc-btn-sm" id="workspaceGuideAction" data-action="choose-clip" data-i18n="uxp.workspace.choose_media">Choose Media</button>
         </div>
@@ -275,7 +275,7 @@
             <div class="oc-result-area hidden" id="cleanupPreviewAreaUxp" tabindex="-1" aria-live="polite">
               <div class="oc-result-header-row">
                 <div class="oc-result-header" data-i18n="cleanup_chain.review_title">Magic Cleanup Review</div>
-                <div class="oc-result-summary" id="cleanupPreviewSummaryUxp" data-i18n="cleanup_chain.review_hint">Review every proposed cleanup step before OpenCut writes an artifact or changes Premiere.</div>
+                <div class="oc-result-summary" id="cleanupPreviewSummaryUxp" data-i18n="cleanup_chain.review_hint">Review every proposed cleanup step before Montava writes an artifact or changes Premiere.</div>
               </div>
               <div class="oc-result-body" id="cleanupPreviewBodyUxp"></div>
               <button type="button" class="oc-btn oc-btn-primary oc-btn-sm hidden" id="applyCleanupChainUxpBtn" data-i18n="cleanup_chain.apply">Apply Reviewed Cleanup</button>
@@ -929,7 +929,7 @@
           </div>
           <div class="oc-card-body" id="chatEditorBody">
             <div class="oc-chat-area oc-chat-history" id="chatHistory">
-              <p class="oc-hint" data-i18n="uxp.video.chat_hint">Chat with OpenCut's AI to edit your video using natural language.</p>
+              <p class="oc-hint" data-i18n="uxp.video.chat_hint">Chat with Montava's AI to edit your video using natural language.</p>
             </div>
             <div class="oc-field-row">
               <input type="text" id="chatInputUxp" class="oc-input" placeholder='e.g. "Remove all silences and normalize audio"' aria-label="Chat message" data-i18n-placeholder="uxp.video.chat_placeholder" data-i18n-aria-label="uxp.video.chat_message">
@@ -1829,7 +1829,7 @@
           </div>
         </div>
         <div class="oc-card">
-          <p class="oc-hint" data-i18n="uxp.settings.settings_io_hint">Back up presets, favorites, and workflows for use on another OpenCut machine.</p>
+          <p class="oc-hint" data-i18n="uxp.settings.settings_io_hint">Back up presets, favorites, and workflows for use on another Montava machine.</p>
           <div class="oc-btn-row">
             <button type="button" class="oc-btn oc-btn-secondary" id="uxpExportSettingsBtn" data-i18n="uxp.settings.export_settings">Export Settings</button>
             <button type="button" class="oc-btn oc-btn-secondary" id="uxpImportSettingsBtn" data-i18n="uxp.settings.import_settings">Import Settings</button>
@@ -1875,7 +1875,7 @@
         <section class="oc-settings-group oc-settings-group--engines" id="settingsPaneEngines" data-settings-pane="engines" role="tabpanel" aria-labelledby="settingsNavEngines">
         <div class="oc-section-title" data-i18n="uxp.settings.engine_routing">Engine Routing</div>
         <div class="oc-card">
-          <p class="oc-hint" data-i18n="uxp.settings.gpu_adapter_hint">Choose which visible CUDA adapter should run GPU-backed OpenCut operations. Auto uses the first available adapter.</p>
+          <p class="oc-hint" data-i18n="uxp.settings.gpu_adapter_hint">Choose which visible CUDA adapter should run GPU-backed Montava operations. Auto uses the first available adapter.</p>
           <div class="oc-field-row">
             <label class="oc-label" for="uxpGpuDeviceSelect" data-i18n="uxp.settings.gpu_adapter_label">GPU adapter</label>
             <select class="oc-select" id="uxpGpuDeviceSelect" aria-describedby="uxpGpuSelectionStatus">
@@ -1885,7 +1885,7 @@
           <div class="oc-status-line" id="uxpGpuSelectionStatus" role="status" aria-live="polite" data-i18n="uxp.settings.gpu_adapter_checking">Checking available GPU adapters…</div>
         </div>
         <div class="oc-card">
-          <p class="oc-hint" data-i18n="uxp.settings.engine_routing_hint">Pick the engine OpenCut should favor for each editing domain. Leave a domain on Auto to keep the best available option active for the current machine.</p>
+          <p class="oc-hint" data-i18n="uxp.settings.engine_routing_hint">Pick the engine Montava should favor for each editing domain. Leave a domain on Auto to keep the best available option active for the current machine.</p>
           <div class="oc-inline-summary-grid oc-inline-summary-grid--settings" aria-label="Engine routing summary" data-i18n-aria-label="uxp.settings.engine_routing_summary">
             <div class="oc-inline-stat">
               <span class="oc-label" data-i18n="uxp.settings.defaults">Defaults</span>
@@ -2082,7 +2082,7 @@
             <span class="oc-label" data-i18n="uxp.settings.update_available_version">Available</span>
             <strong class="oc-inline-value" id="uxpUpdateAvailableVersion">—</strong>
           </div>
-          <div class="oc-status-line" id="uxpUpdateSummary" role="status" aria-live="polite" data-i18n="uxp.settings.update_checking_summary">Checking GitHub for the latest OpenCut release.</div>
+          <div class="oc-status-line" id="uxpUpdateSummary" role="status" aria-live="polite" data-i18n="uxp.settings.update_checking_summary">Checking GitHub for the latest Montava release.</div>
           <div class="oc-update-release-details" id="uxpUpdateReleaseDetails" hidden>
             <strong class="oc-card-copy" id="uxpUpdateReleaseName"></strong>
             <details class="oc-update-notes" id="uxpUpdateNotesDetails" hidden>

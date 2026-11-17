@@ -3,7 +3,7 @@
                    Version="7.0"
                    ExtensionBundleId="com.opencut.panel"
                    ExtensionBundleVersion="1.55.1"
-                   ExtensionBundleName="OpenCut">
+                   ExtensionBundleName="Montava">
 
     <ExtensionList>
         <Extension Id="com.opencut.panel.main" Version="1.55.1" />
@@ -34,7 +34,7 @@
                 </Lifecycle>
                 <UI>
                     <Type>Panel</Type>
-                    <Menu>OpenCut</Menu>
+                    <Menu>Montava</Menu>
                     <Geometry>
                         <Size>
                             <Height>800</Height>

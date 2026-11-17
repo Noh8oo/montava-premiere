@@ -8,7 +8,7 @@
 
 تطوير نهاد · كابشن عربي · معالجة صوت · أدوات بصرية
 
-[![Download](https://img.shields.io/badge/Download_Windows_Preview-f5b768?style=for-the-badge&logo=windows&logoColor=111b2d)](https://github.com/Noh8oo/montava-premiere/releases/download/montava-preview-0.1/Montava-Windows-Preview.zip)
+[![Download](https://img.shields.io/badge/Download_Windows_Preview-f5b768?style=for-the-badge&logo=windows&logoColor=111b2d)](https://github.com/Noh8oo/montava-premiere/releases/download/montava-preview-0.2/Montava-Windows-Portable.zip)
 [![Guide](https://img.shields.io/badge/Installation_Guide-173e40?style=for-the-badge&logo=readthedocs&logoColor=white)](INSTALL-AR.md)
 
 **تنزيل Windows التجريبي** · **دليل تثبيت عربي**
@@ -26,7 +26,7 @@
 3. افتح Install-Montava.bat بعد تجهيز المتطلبات.
 4. شغّل الخدمة ثم افتح لوحة الإضافة داخل Premiere.
 
-[تعليمات التثبيت وحل المشكلات](INSTALL-AR.md) · [صفحة الإصدار وبصمة التنزيل](https://github.com/Noh8oo/montava-premiere/releases/tag/montava-preview-0.1)
+[تعليمات التثبيت وحل المشكلات](INSTALL-AR.md) · [صفحة الإصدار وبصمة التنزيل](https://github.com/Noh8oo/montava-premiere/releases/tag/montava-preview-0.2)
 
 ## مساحة واحدة لتشكيل الفيديو
 
