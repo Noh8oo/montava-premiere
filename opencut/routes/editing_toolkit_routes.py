@@ -54,8 +54,12 @@ def rife_preview(job_id, filepath, data):
 
 @editing_toolkit_bp.get('/editing/person-matte/status')
 def person_matte_status():
+    from importlib.util import find_spec
+
     from opencut.core.person_matte import status
-    return jsonify(status())
+    result = status()
+    result["runtime_ready"] = result["available"] and find_spec("onnxruntime") is not None
+    return jsonify(result)
 
 
 @editing_toolkit_bp.post('/editing/person-matte')
@@ -68,10 +72,129 @@ def person_matte(job_id, filepath, data):
         lambda pct,msg:_update_job(job_id,progress=pct,message=msg),cleanup=data.get('cleanup','off'),temporal=data.get('temporal','off'))
 
 
+@editing_toolkit_bp.post('/editing/montava-kashida')
+@require_csrf
+@async_job('montava_kashida', filepath_required=False)
+def montava_kashida(job_id, filepath, data):
+    from opencut.core.transparent_title import render_title
+
+    artwork = data.get('artwork', 'kashida')
+    if artwork not in ('kashida', 'brand-card'):
+        raise ValueError('نوع القالب غير مدعوم.')
+    output = render_title(data.get('frames'), (data.get('width'), data.get('height')), _directory(data),
+                          card=artwork == 'brand-card')
+    return {'output_path': str(output), 'requires_host_review': True}
+
+
+@editing_toolkit_bp.post('/editing/montava-person-flash')
+@require_csrf
+@async_job('montava_person_flash')
+def montava_person_flash(job_id, filepath, data):
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from opencut.core.editing_toolkit import number
+    from opencut.core.person_matte import matte
+    from opencut.core.portrait_flash import attach_flash_sound, render_flash
+    from opencut.jobs import _update_job
+    from opencut.utils.media import probe
+
+    start = number(data.get('start'), 0, 86400, 'source start')
+    source = probe(filepath)
+    if not source.has_real_video or start + .5 > source.duration + .001:
+        raise ValueError('اختر لقطة يتبقّى فيها نصف ثانية على الأقل بعد المؤشر.')
+    width, height = data.get('width'), data.get('height')
+    if any(type(side) is not int or not 64 <= side <= 1920 or side % 2 for side in (width, height)) or width * height > 1920 * 1080:
+        raise ValueError('الفلاش يدعم مقاس تايملاين حتى 1080p.')
+    if abs(source.video.width / source.video.height - width / height) > .02:
+        raise ValueError('اختر لقطة بأبعاد تناسب مقاس التايملاين.')
+    output = _directory(data)
+    hit = Path(__file__).resolve().parents[2] / 'assets/montava-sfx/impactPunch_medium_001.wav'
+    with TemporaryDirectory(prefix='montava-flash-', dir=output) as scratch:
+        cutout = matte(filepath, scratch, start, .5, temporal='motion',
+                      on_progress=lambda pct, msg: _update_job(job_id, progress=pct, message=msg))
+        flash = render_flash(cutout['output_path'], scratch)
+        result = attach_flash_sound(flash, hit, output, (width, height))
+    return {'output_path': str(result), 'requires_host_review': True}
+
+
 @editing_toolkit_bp.get('/editing/transcribe-light/status')
 def transcribe_light_status():
     from opencut.core.whisper_cpp_light import status
     return jsonify(status())
+
+
+@editing_toolkit_bp.post('/editing/montava-template-download')
+@require_csrf
+@async_job('montava_template_download', filepath_required=False)
+def montava_template_download(job_id, filepath, data):
+    from opencut.core.montava_templates import download_template
+
+    output = download_template(data.get('template_id'), _directory(data))
+    return {'output_path': str(output), 'requires_host_review': True}
+
+
+@editing_toolkit_bp.post('/editing/montava-template-zip')
+@require_csrf
+@async_job('montava_template_zip')
+def montava_template_zip(job_id, filepath, data):
+    from pathlib import Path
+    from opencut.core.montava_templates import _from_mixkit, mixkit_download_title, remember_mixkit_template, template_from_zip
+
+    result = template_from_zip(filepath, _directory(data), member=data.get('member'), archive_sha=data.get('archive_sha'))
+    if result.get("output_path") and _from_mixkit(Path(filepath)):
+        remember_mixkit_template(result["output_path"], mixkit_download_title(Path(filepath)))
+    return {**result, 'requires_host_review': True}
+
+
+@editing_toolkit_bp.post('/editing/montava-mixkit-watch')
+@require_csrf
+@async_job('montava_mixkit_watch', filepath_required=False)
+def montava_mixkit_watch(job_id, filepath, data):
+    import sys
+    import time
+
+    from opencut.core.editing_toolkit import number
+    from opencut.core.montava_templates import wait_for_mixkit, windows_downloads
+    from opencut.jobs import _update_job
+
+    if sys.platform != 'win32':
+        raise ValueError('التقاط التنزيلات تلقائيًا متاح على ويندوز.')
+    now = time.time()
+    start = number(data.get('since'), now - 30, now + 2, 'download start time')
+    _update_job(job_id, message='بانتظار التنزيل من Mixkit في المتصفح…')
+    result = wait_for_mixkit(windows_downloads(), _directory(data), start)
+    return {**result, 'requires_host_review': True}
+
+
+@editing_toolkit_bp.post('/editing/montava-mixkit-library')
+@require_csrf
+def montava_mixkit_library():
+    from opencut.core.montava_templates import list_mixkit_library
+
+    return jsonify(items=list_mixkit_library())
+
+
+@editing_toolkit_bp.post('/editing/montava-mixkit-collect')
+@require_csrf
+@async_job('montava_mixkit_collect', filepath_required=False)
+def montava_mixkit_collect(job_id, filepath, data):
+    import sys
+    from opencut.core.montava_templates import collect_mixkit_library, windows_downloads
+
+    if sys.platform != 'win32':
+        raise ValueError('إضافة تنزيلات Mixkit تلقائيًا متاحة على ويندوز.')
+    return {**collect_mixkit_library(windows_downloads()), 'requires_host_review': True}
+
+
+@editing_toolkit_bp.post('/editing/montava-mixkit-place')
+@require_csrf
+@async_job('montava_mixkit_place', filepath_required=False)
+def montava_mixkit_place(job_id, filepath, data):
+    from opencut.core.montava_templates import place_mixkit_library_template
+
+    output = place_mixkit_library_template(data.get('template_id'), _directory(data))
+    return {'output_path': str(output), 'requires_host_review': True}
 
 
 @editing_toolkit_bp.post('/editing/transcribe-light')

@@ -3665,6 +3665,7 @@
                     <div class="oc-status-line mt-xs" id="whisperStatusLine" data-state="working" role="status" aria-live="polite" data-i18n="whisper.checking_readiness_status">Checking transcription readiness for captions, search, and chapter generation.</div>
                 </section>
 
+                <section id="montavaBrandPremiere" class="card" aria-label="هوية القناة العربية"></section>
                 <section class="card">
                     <div class="card-header"><div class="card-title" data-i18n="settings.system">System</div></div>
                     <p class="card-desc" data-i18n="settings.system_desc">Review local acceleration, backend connectivity, and service health for the current machine.</p>
@@ -3754,6 +3755,7 @@
                         <div class="hint" data-i18n="settings.deps_check_hint">Press Check above to see which AI features are available.</div>
                     </div>
                     <div class="oc-status-line mt-xs" id="depsStatusLine" data-state="idle" role="status" aria-live="polite" data-i18n="settings.deps_status_idle">Run a dependency check to confirm which local toolchains are available.</div>
+                    <ul class="hint" id="montavaReadiness" dir="auto" aria-live="polite"></ul>
                 </section>
 
                 <section class="card">
@@ -4302,6 +4304,8 @@
     <script src="gpu-selection-controller.js"></script>
     <script src="navigation-controller.js"></script>
     <script src="bootstrap.js"></script>
+    <script src="montava-kashida-vendor.js"></script>
+    <script src="montava-brand-kit.js"></script>
     <script src="transcript-correction-controller.js"></script>
     <script type="module" src="studio-workbench-v2.js"></script>
     <script src="main.js"></script>

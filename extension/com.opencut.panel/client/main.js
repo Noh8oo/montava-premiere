@@ -116,10 +116,15 @@
         panelState.setBackendUrl(value);
     }
 
+    var montavaBrandKitController = null;
     function setConnected(value) {
+        var changed = connected !== !!value;
         connected = !!value;
         if (!connected) backendVersion = "";
         panelState.setConnected(connected);
+        if (connected && changed && montavaBrandKitController) {
+            setTimeout(function () { if (connected) montavaBrandKitController.refreshMixkit(); }, 0);
+        }
     }
 
     function setCsrfToken(value) {
@@ -2417,20 +2422,19 @@
         translate: t,
         showToast: showToast,
         normalizeReleaseUrl: normalizeReleaseUrl,
-        openExternalUrl: function (url) {
-            try {
-                if (cs && cs.openURLInDefaultBrowser) {
-                    cs.openURLInDefaultBrowser(url);
-                    return true;
-                }
-                if (window.open) {
-                    window.open(url, "_blank");
-                    return true;
-                }
-            } catch (e) {}
-            return false;
-        }
+        openExternalUrl: openExternalUrl
     });
+    function openExternalUrl(url) {
+        try {
+            if (cs && cs.openURLInDefaultBrowser && !cs.openURLInDefaultBrowser(url)) return true;
+        } catch (e) {}
+        try {
+            if (!window.open) return false;
+            var tab = window.open(url, "_blank");
+            if (tab) tab.opener = null;
+            return !!tab;
+        } catch (e) { return false; }
+    }
     var ResultsController = OpenCutResultsController.createResultsController({
         documentRef: document,
         elements: el,
@@ -12976,6 +12980,25 @@
 
     function refreshDeps() {
         if (!el.depGrid) return;
+        var readiness = document.getElementById("montavaReadiness");
+        if (readiness) {
+            var results = document.createElement("li");
+            readiness.textContent = "";
+            readiness.appendChild(results);
+            [
+                ["التفريغ المحلي", "/editing/transcribe-light/status", "available", "يحتاج محرك Whisper ونموذجًا"],
+                ["عزل الشخص", "/editing/person-matte/status", "runtime_ready", "يحتاج MODNet ومحرك ONNX"],
+                ["توليد المؤثرات", "/editing/neural-sfx/status", "installed", "يحتاج إعداد Small-SFX"]
+            ].forEach(function (tool) {
+                var row = document.createElement("li");
+                row.textContent = tool[0] + ": جارٍ الفحص";
+                readiness.insertBefore(row, results);
+                api("GET", tool[1], null, function (err, data) {
+                    row.textContent = tool[0] + ": " + ((err || !data) ? "تعذّر الفحص" : (data[tool[2]] ? "مُعَدّ" : tool[3]));
+                });
+            });
+            results.textContent = "التفريغ السحابي: يحتاج مفتاح OpenRouter وصلاحية المزوّد؛ هذا الفحص لا يرسل طلبًا مدفوعًا.";
+        }
         el.depGrid.innerHTML = buildEmptyHintMarkup(
             t("settings.deps_checking_title", "Checking dependencies…"),
             t("settings.deps_checking_body", "Reviewing local packages for captions, audio, search, and timeline tooling."),
@@ -13054,11 +13077,10 @@
                     "</span>" +
                     '<span class="dep-bulk-body">' +
                     esc(t(
-                        "settings.deps_install_body",
-                        "Run the following in a terminal (Command Prompt, PowerShell, or Terminal) to install recommended dependencies:"
+                        "settings.deps_optional_setup_body",
+                        "Set up only the optional tools you plan to use, from their own sections."
                     )) +
-                    "</span>" +
-                    '<code class="dep-bulk-cmd">python -m pip install -e ".[all]"</code>';
+                    "</span>";
                 el.depGrid.appendChild(bulkDiv);
             }
             el.depGrid.appendChild(frag);
@@ -17372,9 +17394,23 @@
         } catch (err) { /* defensive */ }
     }
 
+    function mountPremiereBrandKit() {
+        if (!window.MontavaBrandKit) return;
+        var section = document.getElementById("montavaBrandPremiere");
+        if (!section) return;
+        if (!inPremiere) { window.MontavaBrandKit.mount(section); return; }
+
+        montavaBrandKitController = window.MontavaBrandKit.mount(section, window.MontavaBrandKit.createPremiereHost({
+            isConnected: function () { return connected; }, jsx: jsx, escape: escSingleQuote,
+            startJob: startJob, checkpoint: journalCheckpointedHostWrite, openExternal: openExternalUrl, api: api
+        }));
+        if (connected && montavaBrandKitController) montavaBrandKitController.refreshMixkit();
+    }
+
     OpenCutBootstrap.onReady(document, function () {
         initCSInterface();
         initDOM();
+        mountPremiereBrandKit();
         if (window.OpenCutEditingTools) window.OpenCutEditingTools.createEditingTools({
             document: document,
             getSource: function () { return selectedPath || ""; },

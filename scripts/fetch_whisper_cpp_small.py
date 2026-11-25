@@ -1,4 +1,5 @@
 """Download pinned upstream CPU runtime and multilingual Small Q5 weights."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -16,10 +17,13 @@ ASSETS = [
 
 
 def main():
-    DEST.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dest", type=Path, default=DEST)
+    dest = parser.parse_args().dest.resolve()
+    dest.mkdir(parents=True, exist_ok=True)
     records = []
     for name, url, size, sha in ASSETS:
-        target = DEST / name
+        target = dest / name
         def valid():
             return target.is_file() and target.stat().st_size == size and hashlib.sha256(target.read_bytes()).hexdigest() == sha
         if not valid():
@@ -36,9 +40,9 @@ def main():
             raise ValueError('Upstream asset hash/size mismatch: ' + name)
         records.append(dict(name=name, source=url, bytes=size, sha256=sha))
         print('Verified', name, size, flush=True)
-    runtime = DEST / 'runtime'
+    runtime = dest / 'runtime'
     runtime.mkdir(exist_ok=True)
-    with zipfile.ZipFile(DEST / 'runtime.zip') as archive:
+    with zipfile.ZipFile(dest / 'runtime.zip') as archive:
         if sum(x.file_size for x in archive.infolist()) > 50_000_000:
             raise ValueError('Unexpected archive expansion')
         for member in archive.infolist():
@@ -46,7 +50,7 @@ def main():
             if not path.is_relative_to(runtime.resolve()):
                 raise ValueError('Invalid archive path')
         archive.extractall(runtime)
-    (DEST / 'manifest.json').write_text(json.dumps(dict(runtime_version='v1.8.2', model='small multilingual Q5_1',
+    (dest / 'manifest.json').write_text(json.dumps(dict(runtime_version='v1.8.2', model='small multilingual Q5_1',
         files=records, license='MIT; preserve upstream notices when distributing', status='candidate; acceptance pending'), indent=2), encoding='utf-8')
     print('Runtime files:', [str(p.relative_to(runtime)) for p in runtime.rglob('*') if p.is_file()], flush=True)
 

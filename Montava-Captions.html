@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montava · محرر الكابشن</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#111719; color:#edf3ee; font:16px system-ui,sans-serif }
+  main { max-width:1000px; margin:auto; padding:clamp(18px,5vw,48px) }
+  h1 { font-size:clamp(30px,5vw,52px); margin:6px 0 }
+  .brand { color:#f1bd73; letter-spacing:.1em }
+  p { color:#c2d0c6; line-height:1.6 }
+  section { background:#192225; border:1px solid #3a4b4d; border-radius:14px; padding:18px; margin-block:18px }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+  label { display:block; margin-block:12px }
+  input,button { font:inherit; border:1px solid #64807e; border-radius:8px; color:inherit; background:#121a1c; padding:8px }
+  input[type=file] { max-width:100%; margin-inline-start:8px }
+  input[type=number] { width:92px }
+  input:focus-visible,button:focus-visible { outline:2px solid #f1bd73; outline-offset:2px }
+  button:not(:disabled) { cursor:pointer }
+  button:disabled { opacity:.5 }
+  #save { background:#f1bd73; color:#161b18; border-color:transparent; font-weight:bold }
+  audio { width:min(100%,560px) }
+  table { width:100%; border-collapse:collapse }
+  td,th { text-align:start; padding:9px 6px; border-bottom:1px solid #3a4b4d }
+  td input[type=text] { width:100%; min-width:105px }
+  .scroll { overflow:auto }
+  .flag { color:#ffd29b; font-size:.9em }
+  .error { color:#ffb7ac }
+  #status { overflow-wrap:anywhere }
+  #visualStatus { overflow-wrap:anywhere }
+  #mattePoster { display:block; width:min(100%,480px); height:auto; margin-block:12px }
+  #mattePoster[hidden] { display:none }
+</style>
+<main>
+  <strong class="brand" lang="en">MONTAVA / FILMCRAFT</strong>
+  <h1>محرر الكابشن العربي</h1>
+  <p>اسمع المقطع، راجع الكلمات وتوقيتها، واحفظ الكابشن كمسار قابل للتعديل في نسخة من مشروعك.</p>
+  <section aria-label="ملفات المشروع">
+    <div class="bar"><button id="choose">اختر مشروع FilmCraft</button><span id="project">لم يُحدّد مشروع</span></div>
+    <label>ملف الكلمات الموقّت <input id="transcript" type="file" accept=".json,application/json"></label>
+    <label>تسجيل أصلي يبدأ مع التايملاين <input id="media" type="file" accept="audio/*,video/*"></label>
+    <audio id="audio" controls preload="metadata"></audio>
+    <label for="names">أسماء المشروع للمراجعة (حتى الأسماء المركّبة؛ افصل بينها بفاصلة)</label>
+    <input id="names" type="text" placeholder="مثال: ريم، عمّان">
+  </section>
+  <section aria-label="تنظيف الصوت والتفريغ">
+    <h2>الصوت قبل وبعد</h2>
+    <p>اختر تسجيلًا من جهازك. المعاينة تنظّف أول 30 ثانية فقط، وتأخذ نسخة أحادية للاستماع.</p>
+    <div class="bar">
+      <button id="chooseAudio">اختر تسجيلًا</button><span id="sourceLabel">لم يُحدّد تسجيل</span>
+    </div>
+    <div class="bar">
+      <label>محرك التنظيف
+        <select id="engine">
+          <option value="auto">تلقائي</option>
+          <option value="deepfilter">DeepFilterNet · عادي</option>
+          <option value="gtcrn">GTCRN · خفيف</option>
+        </select>
+      </label>
+      <button id="preview" disabled>جهّز قبل وبعد</button>
+      <button id="applyVoice" disabled>طبّق على نسخة المشروع · DeepFilterNet</button>
+      <button id="transcribe" disabled>فرّغ وافتح الكلمات</button>
+    </div>
+    <p id="voiceStatus" role="status"></p>
+    <div id="comparison" hidden>
+      <div class="bar"><button id="before">قبل التنظيف</button><button id="after">بعد التنظيف</button></div>
+      <audio id="voicePlayer" controls preload="metadata"></audio>
+    </div>
+  </section>
+  <section id="montavaBrandFilmCraft" aria-label="هوية القناة"></section>
+  <section aria-label="تقسيم الشاشة">
+    <h2>كاميرتين جنب بعض</h2>
+    <p>ضع كاميرتين بدقة التايملاين على مسارين بنفس بداية ومدة المقطع. يحفظ التقسيم كأقنعة وتحويلات قابلة للتعديل.</p>
+    <label>عرض الجهة اليسار <output id="dividerValue">50%</output>
+      <input id="divider" type="range" min="30" max="70" value="50">
+    </label>
+    <button id="splitCameras" disabled>قسّم الكاميرتين في نسخة</button>
+  </section>
+  <section aria-label="العزل والفلاش">
+    <h2>عزل الشخص والفلاش</h2>
+    <div class="bar"><button id="chooseVisual">اختر صورة أو فيديو</button><span id="visualLabel">لم يُحدّد مصدر</span></div>
+    <div class="bar">
+      <label>البداية في المصدر (ث) <input id="visualStart" type="number" min="0" step=".01" value="0"></label>
+      <label>مدة العزل (ث) <input id="visualDuration" type="number" min=".1" max="10" step=".1" value="1"></label>
+      <label>وقت الإدراج (ث) <input id="visualTime" type="number" min="0" step=".01" value="0"></label>
+    </div>
+    <div class="bar">
+      <button id="isolate" disabled>اعزل الشخص محليًا</button>
+      <button id="placeCutout" disabled>أضف العزل إلى نسخة المشروع</button>
+      <button id="personFlash" disabled>أضف فلاش الشخص مع الصوت</button>
+    </div>
+    <img id="mattePoster" alt="معاينة الشخص المعزول فوق خلفية شبكية" hidden>
+    <p id="visualStatus" role="status"></p>
+  </section>
+  <section aria-label="قوالب Mixkit">
+    <h2>قوالب Mixkit في FilmCraft</h2>
+    <p>اختر قالبًا واضغط تنزيل على Mixkit. بعد اكتمال التنزيل، يحوّله Montava إلى فيديو شفاف ويضعه في نسخة المشروع.</p>
+    <div class="bar">
+      <label>النص الأول <input id="mixkitTitle" dir="auto" maxlength="120" placeholder="أحمد خالد"></label>
+      <label>النص الثاني <input id="mixkitSubtitle" dir="auto" maxlength="120" placeholder="مقدّم البرنامج · EP 12"></label>
+    </div>
+    <p>يدعم الحقلان العربي والأرقام والإنجليزي. عند كتابة العربي، يستخدم Montava خط Tahoma في القالب أثناء التحويل.</p>
+    <div class="bar">
+      <label>وقت الإدراج (ث) <input id="mixkitTime" type="number" min="0" max="86400" step=".01" placeholder="المؤشر المحفوظ"></label>
+      <label>المدة (ث) <input id="mixkitDuration" type="number" min="1" max="10" step=".1" value="3"></label>
+    </div>
+    <div class="bar">
+      <button id="mixkitWatch" disabled>افتح Mixkit واستورد التنزيل</button>
+      <button id="mixkitLocal" disabled>استيراد ملف Mixkit</button>
+      <a href="https://mixkit.co/free-premiere-pro-templates/mogrt/" target="_blank" rel="noopener noreferrer">تصفّح Mixkit</a>
+    </div>
+    <p id="mixkitSetup" hidden><a href="https://github.com/nielsfranke/MOGRT-Converter/releases/tag/v0.8.0" target="_blank" rel="noopener noreferrer">نزّل محوّل Windows x64</a> وفك مجلد <bdi>MOGRT Converter</bdi> داخل <bdi>Montava/runtime</bdi>. أعد فتح Montava.</p>
+    <p id="mixkitStatus" role="status"></p>
+  </section>
+  <section aria-label="المكتبة الصوتية">
+    <h2>مكتبة المؤثرات</h2>
+    <label>ابحث بالعربي أو الإنجليزي <input id="sfxQuery" dir="auto"></label>
+    <select id="sfxList" aria-label="اختر مؤثرًا"></select>
+    <audio id="sfxAudio" controls preload="none"></audio>
+    <label>وقت الإدراج بالثواني <input id="sfxTime" type="number" min="0" step=".01" value="0"></label>
+    <button id="insertSfx" disabled>أضف الصوت إلى نسخة المشروع</button>
+    <p>مؤثرات Kenney مرخّصة CC0. يُدرج الصوت على مسار منفصل.</p>
+  </section>
+  <section aria-label="جدول الكلمات">
+    <p id="hint">اختر JSON يحتوي كلمات وأوقات بداية ونهاية بالثواني. علامة «راجع» تذكير للمراجعة اليدوية.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">الكلمة</th><th scope="col">بداية (ث)</th><th scope="col">نهاية (ث)</th><th scope="col">صوت</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="bar"><button id="prev">السابق</button><span id="page"></span><button id="next">التالي</button></div>
+  </section>
+  <div class="bar">
+    <label>الكلمات في كل كابشن
+      <select id="wordsPerCue"><option value="1">١</option><option value="3">٣</option><option value="6">٦</option></select>
+    </label>
+    <label><input type="checkbox" id="useCaptionBrand">طبّق خط ولون خلفية الهوية على الكابشن</label>
+    <button id="save" disabled>احفظ نسخة في FilmCraft</button><button id="open" disabled>افتح النسخة</button>
+    <button id="useSaved" disabled>كمّل التعديل على النسخة</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script src="montava-kashida-vendor.js"></script>
+<script src="montava-brand-kit.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const pageSize = 60;
+let words = [], page = 0, project = null, saved = false, busy = false, audioUrl = null, audioEnd = null;
+let sourceId = null, tools = {}, voiceResult = null, voiceSide = "before";
+let cutout = false;
+let sfxCatalog = [];
+function message(text, error = false) {
+  el("status").textContent = text;
+  el("status").classList.toggle("error", error);
+}
+function controls() {
+  el("save").disabled = busy || !project || !words.length;
+  el("open").disabled = busy || !saved;
+  el("useSaved").disabled = busy || !saved;
+  el("splitCameras").disabled = busy || !project;
+  el("mixkitWatch").disabled = el("mixkitLocal").disabled = busy || !project || !tools.mogrt_ready;
+  el("insertSfx").disabled = busy || !project || !el("sfxList").value;
+  el("choose").disabled = busy;
+  el("chooseAudio").disabled = busy;
+  el("chooseVisual").disabled = busy;
+  el("isolate").disabled = busy || !tools.visual || !tools.matte_ready;
+  el("placeCutout").disabled = busy || !project || !cutout;
+  el("personFlash").disabled = busy || !project || !tools.visual_video || !tools.matte_ready;
+  el("visualStart").disabled = busy || !tools.visual_video;
+  el("visualDuration").disabled = busy || !tools.visual_video;
+  el("visualTime").disabled = busy || !project;
+  el("preview").disabled = busy || !sourceId || !Object.values(tools.voice || {}).some(Boolean);
+  el("applyVoice").disabled = busy || !sourceId || !project || !tools.voice?.deepfilter;
+  el("transcribe").disabled = busy || !sourceId || !tools.transcription;
+  for (const option of el("engine").options) {
+    if (option.value !== "auto") option.disabled = !tools.voice?.[option.value];
+  }
+  el("transcript").disabled = busy;
+}
+function projectName(name) {
+  project = name;
+  el("project").textContent = name || "لم يُحدّد مشروع";
+  controls();
+}
+function showTools(state) {
+  tools = state;
+  el("mixkitSetup").hidden = state.mogrt_ready;
+  el("visualLabel").textContent = state.visual || "لم يُحدّد مصدر";
+  if (state.audio && state.audio_id !== sourceId) {
+    sourceId = state.audio_id;
+    el("sourceLabel").textContent = state.audio;
+    if (audioUrl?.startsWith("blob:")) URL.revokeObjectURL(audioUrl);
+    audioEnd = null;
+    audioUrl = new URL("source-" + sourceId, location.href).href;
+    el("audio").src = audioUrl;
+    el("comparison").hidden = true;
+    el("voicePlayer").pause();
+    voiceResult = null;
+  }
+  el("voiceStatus").textContent = state.transcription
+    ? "التفريغ المحلي جاهز؛ التسجيل يبقى على الجهاز."
+    : "للتفريغ المحلي شغّل Setup-Montava-Transcription.bat مرة واحدة لتنزيل النموذج (نحو 194 MB)، ثم أعد فتح Montava.";
+  controls();
+}
+function loadWords(input) {
+  if (!Array.isArray(input) || !input.length || input.length > 20000) throw new Error("الملف يحتاج من كلمة واحدة إلى 20 ألف كلمة موقّتة.");
+  const parsed = input.map(row => ({text:row?.text ?? row?.word, start:row?.start, end:row?.end}));
+  if (parsed.some(row => typeof row.text !== "string" || !row.text.trim() ||
+    !Number.isFinite(row.start) || !Number.isFinite(row.end))) throw new Error("كل كلمة تحتاج نصًا وبداية ونهاية بالثواني.");
+  words = parsed;
+  page = 0;
+  saved = false;
+  render();
+  controls();
+  message("تم تحميل " + words.length + " كلمة للمراجعة.");
+}
+async function action(name, payload = {}) {
+  const response = await fetch(new URL(name, location.href), {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "العملية لم تكتمل.");
+  return result;
+}
+async function perform(callback) {
+  busy = true;
+  controls();
+  try { await callback(); } catch (error) { message(error.message, true); }
+  finally { busy = false; controls(); }
+}
+async function insertMixkit(watch) {
+  const status = el("mixkitStatus");
+  status.textContent = watch ? "نزّل قالبًا واحدًا من Mixkit. Montava بانتظار التنزيل، وقد يستغرق التحويل بضع دقائق."
+                             : "اختر ملف القالب. قد يستغرق التحويل بضع دقائق.";
+  await perform(async () => {
+    try {
+      const result = await action(watch ? "mixkit-watch" : "mixkit-local", {
+        start: el("mixkitTime").value === "" ? null : el("mixkitTime").valueAsNumber,
+        duration: el("mixkitDuration").valueAsNumber,
+        title: el("mixkitTitle").value, subtitle: el("mixkitSubtitle").value
+      });
+      if (result.cancelled) { status.textContent = ""; return; }
+      saved = true;
+      status.textContent = result.opened ? "تم إدراج القالب وفتح نسخة المشروع في FilmCraft."
+                                         : "تم الإدراج. استخدم زر «افتح النسخة» لفتحها في FilmCraft.";
+    } catch (error) { status.textContent = error.message; }
+  });
+}
+el("mixkitWatch").onclick = () => insertMixkit(true);
+el("mixkitLocal").onclick = () => insertMixkit(false);
+function render() {
+  const flags = MontavaBrandKit.reviewFlags(words, el("names").value);
+  const total = Math.ceil(words.length / pageSize);
+  el("rows").textContent = "";
+  words.slice(page * pageSize, (page + 1) * pageSize).forEach((word, offset) => {
+    const index = page * pageSize + offset;
+    const row = el("rows").insertRow();
+    const flag = document.createElement("div");
+    flag.className = "flag";
+    flag.textContent = flags[index].length ? "راجع: " + flags[index].join(" · ") : "";
+    for (const [field, label] of [["text","الكلمة"],["start","البداية"],["end","النهاية"]]) {
+      const cell = row.insertCell();
+      const input = document.createElement("input");
+      input.type = field === "text" ? "text" : "number";
+      input.setAttribute("aria-label", label + " " + (index + 1));
+      if (field === "text") { input.maxLength = 300; input.dir = "auto"; }
+      else { input.min = "0"; input.max = "86400"; input.step = "0.001"; input.dir = "ltr"; }
+      input.value = word[field] ?? "";
+      input.addEventListener("input", () => {
+        word[field] = field === "text" ? input.value : (input.value === "" ? null : input.valueAsNumber);
+        saved = false;
+        controls();
+      });
+      if (field === "text") input.addEventListener("change", () => {
+        const updated = MontavaBrandKit.reviewFlags(words, el("names").value);
+        el("rows").querySelectorAll(".flag").forEach((node, offset) => {
+          const labels = updated[page * pageSize + offset];
+          node.textContent = labels.length ? "راجع: " + labels.join(" · ") : "";
+        });
+      });
+      cell.append(input);
+      if (field === "text") cell.append(flag);
+    }
+    const listen = document.createElement("button");
+    listen.textContent = "اسمع";
+    listen.setAttribute("aria-label", "اسمع الكلمة " + (index + 1));
+    listen.onclick = async () => {
+      const audio = el("audio");
+      if (!audioUrl || !Number.isFinite(audio.duration)) return message("اختر تسجيلًا يمكن تشغيله أولًا.", true);
+      if (!(word.start >= 0 && word.end > word.start && word.start < audio.duration)) return message("راجع توقيت هذه الكلمة.", true);
+      audio.currentTime = Math.max(0, word.start - .2);
+      audioEnd = Math.min(audio.duration, word.end + .25);
+      try { await audio.play(); } catch { message("تعذّر تشغيل المعاينة.", true); }
+    };
+    row.insertCell().append(listen);
+  });
+  el("prev").disabled = page === 0;
+  el("next").disabled = page + 1 >= total;
+  el("page").textContent = total ? (page + 1) + " / " + total : "لا توجد كلمات";
+}
+el("choose").onclick = () => perform(async () => {
+  message("اختر المشروع من نافذة ويندوز.");
+  const result = await action("project");
+  saved = false;
+  projectName(result.project);
+  message(result.project ? "المشروع محدّد." : "لم تختر مشروعًا.");
+});
+el("transcript").onchange = async event => {
+  try {
+    const file = event.target.files[0];
+    if (!file || file.size > 5000000) throw new Error("اختر ملف JSON لا يتجاوز 5 MB.");
+    const data = JSON.parse((await file.text()).replace(/^\uFEFF/u, ""));
+    const input = Array.isArray(data) ? data : data.words ?? data.segments?.flatMap(segment => segment.words || []);
+    loadWords(input);
+  } catch (error) {
+    words = []; page = 0; saved = false; render(); controls();
+    message(error.message, true);
+  }
+};
+el("media").onchange = event => {
+  el("audio").pause();
+  if (audioUrl?.startsWith("blob:")) URL.revokeObjectURL(audioUrl);
+  const file = event.target.files[0];
+  audioEnd = null;
+  audioUrl = file ? URL.createObjectURL(file) : null;
+  if (audioUrl) el("audio").src = audioUrl;
+  else { el("audio").removeAttribute("src"); el("audio").load(); }
+};
+el("audio").ontimeupdate = () => {
+  if (audioEnd !== null && el("audio").currentTime >= audioEnd) {
+    el("audio").pause();
+    audioEnd = null;
+  }
+};
+el("prev").onclick = () => { page--; render(); };
+el("next").onclick = () => { page++; render(); };
+el("names").oninput = render;
+el("save").onclick = () => perform(async () => {
+  message("جارٍ حفظ النسخة والتحقق منها داخل FilmCraft…");
+  const snapshot = JSON.stringify(words);
+  const kit = el("useCaptionBrand").checked ? brandEditor.readKit() : null;
+  const result = await action("save", {words:JSON.parse(snapshot), wordsPerCue:Number(el("wordsPerCue").value),
+    captionBrand:kit && {schemaVersion:kit.schemaVersion, typography:kit.typography, colors:kit.colors}});
+  saved = JSON.stringify(words) === snapshot;
+  message("حُفظت " + result.count + " عبارة كابشن. المشروع الأصلي لم يتغيّر. النسخة: " + result.path);
+});
+el("open").onclick = () => perform(() => action("open"));
+el("useSaved").onclick = () => perform(async () => {
+  const result = await action("use-saved");
+  saved = false;
+  projectName(result.project);
+  message("التعديل التالي ينطلق من النسخة: " + result.project);
+});
+el("divider").oninput = () => { el("dividerValue").textContent = el("divider").value + "%"; };
+el("splitCameras").onclick = () => perform(async () => {
+  message("جارٍ ضبط الكاميرتين في نسخة المشروع…");
+  const result = await action("split-cameras", {divider:Number(el("divider").value) / 100});
+  saved = true;
+  message("تم تقسيم الكاميرتين. النسخة: " + result.path);
+});
+function visualMessage(text, error = false) {
+  el("visualStatus").textContent = text;
+  el("visualStatus").classList.toggle("error", error);
+}
+function performVisual(progress, callback) {
+  return perform(async () => {
+    visualMessage(progress);
+    try { await callback(); } catch (error) { visualMessage(error.message, true); }
+  });
+}
+el("chooseVisual").onclick = () => performVisual("اختر المصدر من نافذة ويندوز.", async () => {
+  const state = await action("visual");
+  if (state.visual_changed) {
+    cutout = false;
+    el("mattePoster").hidden = true;
+    el("mattePoster").removeAttribute("src");
+  }
+  showTools(state);
+  visualMessage(state.matte_ready ? "اختر مدة العزل أو أضف الفلاش مباشرةً." : "محرك العزل غير جاهز في هذه النسخة.");
+});
+el("isolate").onclick = () => performVisual("جارٍ عزل الشخص محليًا…", async () => {
+  const result = await action("isolate-person", {
+    sourceStart:el("visualStart").valueAsNumber, duration:el("visualDuration").valueAsNumber
+  });
+  cutout = true;
+  el("mattePoster").src = new URL(result.poster, location.href).href;
+  el("mattePoster").hidden = false;
+  visualMessage("راجع الشعر والأطراف في المعاينة. حُفظ العزل الشفاف في " + result.asset);
+});
+el("placeCutout").onclick = () => performVisual("جارٍ إدراج العزل…", async () => {
+  const result = await action("place-cutout", {timelineStart:el("visualTime").valueAsNumber});
+  saved = true;
+  visualMessage("أُضيف العزل على مسار فيديو منفصل عند " + result.start + " ثانية. النسخة " + result.path);
+});
+el("personFlash").onclick = () => performVisual("جارٍ عزل الشخص ومزامنة صوت الفلاش…", async () => {
+  const result = await action("person-flash", {
+    sourceStart:el("visualStart").valueAsNumber, timelineStart:el("visualTime").valueAsNumber
+  });
+  saved = true;
+  visualMessage("أُضيف الفلاش والصوت عند " + result.start + " ثانية. النسخة " + result.path);
+});
+function selectSfx() {
+  const id = el("sfxList").value;
+  if (id) el("sfxAudio").src = new URL("sfx-" + id, location.href).href;
+  else { el("sfxAudio").removeAttribute("src"); el("sfxAudio").load(); }
+  controls();
+}
+function filterSfx() {
+  const query = el("sfxQuery").value.trim().toLowerCase();
+  el("sfxList").textContent = "";
+  sfxCatalog.filter(sound => (sound.titleAr + " " + sound.titleEn).toLowerCase().includes(query)).forEach(sound => {
+    el("sfxList").add(new Option(sound.titleAr + " · " + sound.titleEn, sound.id));
+  });
+  selectSfx();
+}
+el("sfxQuery").oninput = filterSfx;
+el("sfxList").onchange = selectSfx;
+el("insertSfx").onclick = () => perform(async () => {
+  const result = await action("insert-sfx", {id:el("sfxList").value, start:el("sfxTime").valueAsNumber});
+  saved = true;
+  message("أُضيف المؤثر عند " + result.start + " ثانية. النسخة: " + result.path);
+});
+el("chooseAudio").onclick = () => perform(async () => {
+  message("اختر التسجيل من نافذة ويندوز.");
+  const state = await action("audio");
+  showTools(state);
+  message(state.audio ? "التسجيل جاهز." : "لم يُحدّد تسجيل.");
+});
+function playComparison(side, play) {
+  const player = el("voicePlayer");
+  const position = side === voiceSide ? player.currentTime : (player.currentTime || 0);
+  const target = new URL(voiceResult[side], location.href).href;
+  if (player.src !== target) {
+    player.onloadedmetadata = () => {
+      player.currentTime = Math.min(position, player.duration);
+      if (play) player.play().catch(() => message("اضغط تشغيل للاستماع.", true));
+    };
+    player.src = target;
+  } else if (play) {
+    player.play().catch(() => message("تعذّر تشغيل المعاينة.", true));
+  }
+  voiceSide = side;
+  el("before").setAttribute("aria-pressed", side === "before");
+  el("after").setAttribute("aria-pressed", side === "after");
+}
+el("preview").onclick = () => perform(async () => {
+  message("جارٍ تجهيز نسختَي الاستماع…");
+  voiceResult = await action("voice", {engine: el("engine").value});
+  el("comparison").hidden = false;
+  el("voicePlayer").pause();
+  el("voicePlayer").removeAttribute("src");
+  el("voicePlayer").load();
+  playComparison("before", false);
+  message("المعاينة جاهزة عبر " + (voiceResult.engine === "deepfilter" ? "DeepFilterNet" : "GTCRN") + ".");
+});
+el("before").onclick = () => playComparison("before", true);
+el("after").onclick = () => playComparison("after", true);
+el("applyVoice").onclick = () => perform(async () => {
+  message("جارٍ تنظيف التسجيل الكامل والتحقق من نسخة المشروع…");
+  const result = await action("apply-voice");
+  saved = true;
+  message("حُفظ الصوت المنظّف في " + result.count + " مقطع. النسخة: " + result.path);
+});
+el("transcribe").onclick = () => perform(async () => {
+  if (words.length && !confirm("استبدال الكلمات المفتوحة بنتيجة التفريغ؟")) return;
+  message("جارٍ التفريغ المحلي. اترك نافذة Montava مفتوحة…");
+  const result = await action("transcribe");
+  const source = new URL("source-" + sourceId, location.href).href;
+  if (audioUrl?.startsWith("blob:")) URL.revokeObjectURL(audioUrl);
+  if (el("audio").src !== source) el("audio").src = source;
+  audioUrl = source;
+  loadWords(result.words);
+});
+render();
+async function brandHost(request) {
+  return runBrand(() => action("insert-brand", request));
+}
+async function runBrand(callback) {
+  if (!project || busy) throw new Error("اختر المشروع أولًا وانتظر انتهاء العملية الحالية.");
+  busy = true;
+  controls();
+  try {
+    const result = await callback();
+    saved = true;
+    return result;
+  } finally { busy = false; controls(); }
+}
+brandHost.animate = (renderFrames, timelineStart) => runBrand(async () => {
+  const size = await action("project-size");
+  const frames = await renderFrames(size);
+  return action("render-kashida", {frames, timelineStart});
+});
+const brandEditor = MontavaBrandKit.mount(el("montavaBrandFilmCraft"), brandHost);
+action("state").then(result => {
+  projectName(result.project);
+  showTools(result);
+  if (!result.matte_ready) visualMessage("محرك العزل غير جاهز في هذه النسخة.");
+})
+  .catch(error => message(error.message, true));
+fetch(new URL("sfx-catalog", location.href)).then(response => {
+  if (!response.ok) throw new Error("تعذّر تحميل مكتبة الصوت.");
+  return response.json();
+}).then(items => { sfxCatalog = items; filterSfx(); }).catch(error => message(error.message, true));
+</script>
+</html>

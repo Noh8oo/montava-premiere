@@ -347,6 +347,199 @@ function getTimelineSelection() {
     return "null";
 }
 
+function _montavaEmptyTrack(track) {
+    return track && Number(track.clips.numItems) === 0 &&
+        (!track.transitions || Number(track.transitions.numItems) === 0) &&
+        !(typeof track.isLocked === "function" && track.isLocked()) &&
+        !(typeof track.isMuted === "function" && track.isMuted());
+}
+
+function _montavaHighlightInserted(clip) {
+    try {
+        if (clip && typeof clip.setSelected === "function") clip.setSelected(1, 1);
+    } catch (error) { _ocLog(String(error)); }
+}
+
+function _montavaVisualTracks(seq, withAudio) {
+    var video = Number(seq.videoTracks.numTracks) - 1;
+    if (!_montavaEmptyTrack(seq.videoTracks[video])) {
+        throw new Error("أضف مسار فيديو فارغًا فوق المقاطع وافتح قفله.");
+    }
+    var audio = -1;
+    if (withAudio) {
+        for (var index = 0; index < seq.audioTracks.numTracks; index++) {
+            if (_montavaEmptyTrack(seq.audioTracks[index])) { audio = index; break; }
+        }
+        if (audio < 0) throw new Error("أضف مسار صوت ستيريو فارغًا للفلاش.");
+    }
+    return { video: video, audio: audio };
+}
+
+function montavaVisualContext(withAudio) {
+    try {
+        var project = app.project;
+        var seq = project && project.activeSequence;
+        if (!seq || !project.path || !seq.sequenceID) throw new Error("احفظ المشروع وافتح التايملاين أولًا.");
+        _montavaVisualTracks(seq, withAudio);
+        var position = Number(seq.getPlayerPosition().seconds);
+        var data = { project: String(project.path), sequence: String(seq.sequenceID),
+            width: Number(seq.frameSizeHorizontal), height: Number(seq.frameSizeVertical), start: position };
+        if (withAudio) {
+            var selection = seq.getSelection();
+            for (var i = 0; i < selection.length; i++) {
+                var clip = selection[i];
+                if (String(clip.mediaType).toLowerCase() !== "video" ||
+                        Number(clip.start.seconds) > position || Number(clip.end.seconds) < position + .5) continue;
+                if (data.source) throw new Error("حدّد لقطة فيديو واحدة عند المؤشر.");
+                if (Number(clip.getSpeed()) !== 1 || clip.isSpeedReversed()) {
+                    throw new Error("الفلاش يحتاج لقطة بسرعتها الأصلية.");
+                }
+                var source = clip.projectItem && clip.projectItem.getMediaPath();
+                if (!source || !(new File(source)).exists) throw new Error("اختر لقطة بملف فيديو محلي.");
+                data.source = source;
+                data.sourceStart = Number(clip.inPoint.seconds) + position - Number(clip.start.seconds);
+            }
+            if (!data.source) throw new Error("حدّد لقطة تحت المؤشر واترك نصف ثانية بعدها.");
+        }
+        return JSON.stringify(data);
+    } catch (error) { return JSON.stringify({error: String(error.message || error)}); }
+}
+
+function montavaInsertVisual(payloadJson) {
+    try {
+        var request = JSON.parse(payloadJson);
+        var project = app.project;
+        var seq = project && project.activeSequence;
+        if (!seq || String(project.path) !== request.project || String(seq.sequenceID) !== request.sequence ||
+                Number(seq.frameSizeHorizontal) !== request.width || Number(seq.frameSizeVertical) !== request.height) {
+            throw new Error("تغيّر التايملاين أثناء تجهيز التأثير.");
+        }
+        var start = Number(request.start);
+        if (!isFinite(start) || start < 0 || start > 86400) throw new Error("وقت الإدراج غير صالح.");
+        var frameTicks = Number(seq.timebase);
+        if (!(frameTicks > 0)) throw new Error("تعذّرت قراءة معدل إطارات التايملاين.");
+        var ticksPerSecond = 254016000000;
+        var ticks = Math.round(start * ticksPerSecond / frameTicks) * frameTicks;
+        var path = request.path;
+        if (typeof path !== "string" || !/\.mov$/i.test(path) || !(new File(path)).exists) {
+            throw new Error("ملف التأثير غير متاح.");
+        }
+        var tracks = _montavaVisualTracks(seq, request.audio === true);
+        var item = _findProjectItemByPath(project.rootItem, path, 0);
+        if (!item) {
+            var bin = _findOrCreateBin("Montava Editing") || project.rootItem;
+            project.importFiles([path], true, bin, false);
+            item = _findProjectItemByPath(project.rootItem, path, 0);
+        }
+        if (!item) throw new Error("تعذّر استيراد ملف التأثير إلى المشروع.");
+        tracks = _montavaVisualTracks(seq, request.audio === true);
+        var videoTrack = seq.videoTracks[tracks.video];
+        var audioTrack = tracks.audio < 0 ? null : seq.audioTracks[tracks.audio];
+        var lanes = audioTrack ? [videoTrack, audioTrack] : [videoTrack];
+        var verified = 0;
+        try {
+            if (audioTrack) seq.overwriteClip(item, String(ticks / ticksPerSecond), tracks.video, tracks.audio);
+            else videoTrack.overwriteClip(item, String(ticks));
+            for (var n = 0; n < lanes.length; n++) {
+                var placed = lanes[n].clips[0];
+                if (Number(lanes[n].clips.numItems) !== 1 || !placed ||
+                        String(placed.projectItem.nodeId) !== String(item.nodeId) ||
+                        Math.abs(Number(placed.start.ticks) - ticks) > 1) {
+                    throw new Error("تعذّر تأكيد موضع التأثير على التايملاين.");
+                }
+                verified++;
+            }
+        } catch (writeError) {
+            for (var j = 0; j < lanes.length; j++) {
+                for (var c = Number(lanes[j].clips.numItems) - 1; c >= 0; c--) {
+                    var candidate = lanes[j].clips[c];
+                    if (candidate && String(candidate.projectItem.nodeId) === String(item.nodeId)) {
+                        try { candidate.remove(false, false); } catch (removeError) { _ocLog(String(removeError)); }
+                    }
+                }
+            }
+            throw writeError;
+        }
+        _montavaHighlightInserted(videoTrack.clips[0]);
+        return JSON.stringify(_ocAttachHostWriteVerification({success: true, start: ticks / ticksPerSecond},
+            _ocHostWriteVerification("montavaInsertVisual", lanes.length, null, verified, "verified",
+                "track item media and frame start", null, {video: tracks.video, audio: tracks.audio}, "")));
+    } catch (error) { return JSON.stringify({error: String(error.message || error)}); }
+}
+
+function montavaTemplateContext() {
+    try {
+        var data = JSON.parse(montavaVisualContext(false));
+        if (data.error) return JSON.stringify(data);
+        var seq = app.project.activeSequence;
+        if (typeof seq.importMGT !== "function") throw new Error("هذا الإصدار من Premiere لا يدعم إدراج القالب.");
+        _montavaVisualTracks(seq, true);
+        var rawTicks = Number(seq.getPlayerPosition().ticks);
+        var frameTicks = Number(seq.timebase);
+        if (!isFinite(rawTicks) || rawTicks < 0 || !(frameTicks > 0)) {
+            throw new Error("تعذّرت قراءة وقت المؤشر على التايملاين.");
+        }
+        var aligned = Math.round(rawTicks / frameTicks) * frameTicks;
+        data.ticks = String(aligned);
+        data.start = aligned / 254016000000;
+        return JSON.stringify(data);
+    } catch (error) { return JSON.stringify({error: String(error.message || error)}); }
+}
+
+function montavaChooseTemplate() {
+    try {
+        var filter = $.os.indexOf("Windows") >= 0 ? "Motion Graphics Template or ZIP:*.mogrt;*.zip" : function (item) {
+            return item instanceof Folder || /\.(mogrt|zip)$/i.test(item.name);
+        };
+        var file = File.openDialog("Choose a Motion Graphics Template", filter, false);
+        if (!file) return JSON.stringify({cancelled: true});
+        if (!file.exists || !/\.(mogrt|zip)$/i.test(file.name)) throw new Error("اختر ملف MOGRT أو ZIP.");
+        return JSON.stringify({path: file.fsName});
+    } catch (error) { return JSON.stringify({error: String(error.message || error)}); }
+}
+
+function montavaInsertTemplate(payloadJson) {
+    try {
+        var target = JSON.parse(payloadJson);
+        var project = app.project;
+        var seq = project && project.activeSequence;
+        if (!seq || String(project.path) !== target.project || String(seq.sequenceID) !== target.sequence ||
+                Number(seq.frameSizeHorizontal) !== target.width || Number(seq.frameSizeVertical) !== target.height) {
+            throw new Error("تغيّر التايملاين أثناء تجهيز القالب.");
+        }
+        if (typeof target.path !== "string" || !/\.mogrt$/i.test(target.path) ||
+                !(new File(target.path)).exists || !/^\d{1,17}$/.test(target.ticks)) {
+            throw new Error("ملف القالب أو وقت الإدراج غير صالح.");
+        }
+        var slots = _montavaVisualTracks(seq, true);
+        var video = seq.videoTracks[slots.video];
+        var audio = seq.audioTracks[slots.audio];
+        var tracks = [video, audio];
+        try {
+            var item = seq.importMGT(target.path, target.ticks, slots.video, slots.audio);
+            var inserted = video.clips[0];
+            if (!item || !inserted || Number(video.clips.numItems) !== 1 ||
+                    String(inserted.start.ticks) !== target.ticks ||
+                    !inserted.projectItem || !item.projectItem ||
+                    String(inserted.projectItem.nodeId) !== String(item.projectItem.nodeId)) {
+                throw new Error("لم يؤكد Premiere ظهور القالب عند المؤشر.");
+            }
+        } catch (error) {
+            // These two tracks were empty immediately before this synchronous call.
+            for (var t = 0; t < tracks.length; t++) {
+                for (var c = Number(tracks[t].clips.numItems) - 1; c >= 0; c--) {
+                    try { tracks[t].clips[c].remove(false, false); } catch (cleanupError) { _ocLog(String(cleanupError)); }
+                }
+            }
+            throw error;
+        }
+        _montavaHighlightInserted(video.clips[0]);
+        return JSON.stringify(_ocAttachHostWriteVerification({success: true, start: Number(target.ticks) / 254016000000},
+            _ocHostWriteVerification("montavaInsertTemplate", 1, 1, 1, "verified",
+                "MOGRT on expected track at captured playhead", null, {video: slots.video, audio: slots.audio}, "")));
+    } catch (error) { return JSON.stringify({error: String(error.message || error)}); }
+}
+
 
 /**
  * Import XML file into project (for FCP XML edit lists).

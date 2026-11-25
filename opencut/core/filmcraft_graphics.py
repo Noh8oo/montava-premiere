@@ -31,7 +31,7 @@ def _batch(project,folder,commands):
     if result.returncode: raise RuntimeError((result.stderr or result.stdout)[-1800:])
 
 
-def _edit_copy(filepath,output_dir,label,mutate):
+def _edit_copy(filepath,output_dir,label,mutate,*,audio_replacements=False):
     source,before,digest=_load(filepath)
     folder=Path(kit.artifact(output_dir,label,'work')).resolve();folder.mkdir()
     staging=folder/'working.fcproj';target=folder/(label+'.fcproj')
@@ -50,8 +50,10 @@ def _edit_copy(filepath,output_dir,label,mutate):
             return [c for track in sequence.get('video_tracks',[])+sequence.get('audio_tracks',[]) for c in track.get('items',[]) if 'id' in c]
         old={c['id']:c for c in all_clips(active_sequence(before))}
         new={c['id']:c for c in all_clips(active_sequence(after))}
+        swaps=detail.get('audio_item_swaps',{}) if audio_replacements else {}
         for ident,clip in old.items():
-            if ident not in new or any(clip.get(k)!=new[ident].get(k) for k in ['start','duration','source_in','item','speed','reverse']):
+            expected=dict(clip,item=swaps.get(ident,clip.get('item')))
+            if ident not in new or any(expected.get(k)!=new[ident].get(k) for k in ['start','duration','source_in','item','speed','reverse']):
                 raise RuntimeError('Existing timeline timing changed unexpectedly')
         if _load(source)[2]!=digest: raise ValueError('Source project changed during processing')
         staging.rename(target)
@@ -214,39 +216,66 @@ def apply_curve(filepath,output_dir,plan_id,clip_id,param='scale',control=None,e
     return _edit_copy(filepath,output_dir,'edited_curve',mutate)
 
 
-def place_asset(filepath,output_dir,asset_path,start=0,duration=3):
+def _place_asset(project, folder, before, asset_path, start, duration, *, fit_video=False):
     from opencut.security import validate_filepath
     from opencut.utils.media import probe
-    asset=Path(validate_filepath(asset_path)).resolve();info=probe(str(asset))
-    if not info.has_real_video and not info.has_audio: raise ValueError('Choose a decodable video, image or sound')
-    start=kit.number(start,0,86400,'placement time');duration=kit.number(duration,.1,60,'placement duration')
-    if info.duration>0: duration=min(duration,info.duration)
-    def mutate(project,folder,before):
-        sequence=active_sequence(before)
-        def find_item(data):
-            for key,row in data['project']['items'].items():
-                path=row.get('kind',{}).get('Media',{}).get('media',{}).get('File',{}).get('path')
-                if path and Path(path).resolve()==asset: return row.get('id',int(key))
-            return None
-        ident=find_item(before)
-        if ident is None:
-            _run(project,folder/'host-data','file.import',dict(paths=[str(asset)]))
-            ident=find_item(_load(project)[1])
-        if ident is None: raise RuntimeError('Imported library item could not be verified')
-        params=dict(item=ident,seconds=start,duration=round(duration*TPS),insert=False,
-                    video=bool(info.has_real_video),audio=not info.has_real_video)
-        if info.has_real_video: params['track']='new'
-        else:
-            _run(project,folder/'host-data','sequence.addTracks',dict(video=0,audio=1))
-            params['track']='A'+str(len(sequence.get('audio_tracks',[]))+1)
-        _run(project,folder/'host-data','timeline.place',params)
-        after=active_sequence(_load(project)[1]);tracks=after['video_tracks'] if info.has_real_video else after['audio_tracks']
-        original_ids={c['id'] for t in (sequence['video_tracks'] if info.has_real_video else sequence['audio_tracks']) for c in t['items'] if 'id' in c}
-        added=[c for t in tracks for c in t['items'] if c.get('item')==ident and c['id'] not in original_ids]
-        if len(added)!=1 or abs(added[0]['start']/TPS-start)>.05: raise RuntimeError('Library placement read-back failed')
-        return dict(asset_path=str(asset),placed_clip=added[0]['id'],start=added[0]['start']/TPS,
-                    media_files_moved=False,placement_track='new video track' if info.has_real_video else 'new audio track')
-    return _edit_copy(filepath,output_dir,'library_placement',mutate)
+
+    asset = Path(validate_filepath(asset_path)).resolve()
+    info = probe(str(asset))
+    if not info.has_real_video and not info.has_audio:
+        raise ValueError("Choose a decodable video, image or sound")
+    start = kit.number(start, 0, 86400, "placement time")
+    duration = kit.number(duration, .1, 60, "placement duration")
+    if info.duration > 0:
+        duration = min(duration, info.duration)
+    sequence = active_sequence(before)
+    host_data = folder / "host-data"
+
+    def find_item(data):
+        for key, row in data["project"]["items"].items():
+            path = row.get("kind", {}).get("Media", {}).get("media", {}).get("File", {}).get("path")
+            if path and Path(path).resolve() == asset:
+                return row.get("id", int(key))
+        return None
+
+    ident = find_item(before)
+    if ident is None:
+        _run(project, host_data, "file.import", {"paths": [str(asset)]})
+        ident = find_item(_load(project)[1])
+    if ident is None:
+        raise RuntimeError("Imported library item could not be verified")
+    track_type = "video" if info.has_real_video else "audio"
+    track_key = track_type + "_tracks"
+    track = "new"
+    if not info.has_real_video:
+        _run(project, host_data, "sequence.addTracks", {"video": 0, "audio": 1})
+        track = "A" + str(len(sequence.get(track_key, [])) + 1)
+    _run(project, host_data, "timeline.place", {"item": ident, "seconds": start, "duration": round(duration * TPS),
+         "insert": False, "video": bool(info.has_real_video), "audio": not info.has_real_video, "track": track})
+    tracks = active_sequence(_load(project)[1])[track_key]
+    original_ids = {clip["id"] for lane in sequence[track_key] for clip in lane["items"] if "id" in clip}
+    added = [clip for lane in tracks for clip in lane["items"] if clip.get("item") == ident and clip["id"] not in original_ids]
+    if len(added) != 1 or abs(added[0]["start"] / TPS - start) > .05:
+        raise RuntimeError("Library placement read-back failed")
+    if fit_video and info.has_real_video:
+        settings = sequence["settings"]
+        scale = 100 * min(settings["width"] / info.video.width, settings["height"] / info.video.height)
+        _run(project, host_data, "effects.setParam", {"clip": added[0]["id"], "effect": "motion",
+                                                      "param": "scale", "value": scale})
+        clip = next(row for row in _clips(active_sequence(_load(project)[1])) if row["id"] == added[0]["id"])
+        motion = next(effect for effect in clip["effects"] if effect["effect"] == "motion")
+        actual = motion["params"]["scale"]["value"].get("Float")
+        if actual is None or not math.isclose(actual, scale, rel_tol=1e-5):
+            raise RuntimeError("FilmCraft did not fit the overlay to the sequence")
+    return {"asset_path": str(asset), "placed_clip": added[0]["id"], "start": added[0]["start"] / TPS,
+            "media_files_moved": False, "placement_track": f"new {track_type} track"}
+
+
+def place_asset(filepath, output_dir, asset_path, start=0, duration=3, *, fit_video=False):
+    def mutate(project, folder, before):
+        return _place_asset(project, folder, before, asset_path, start, duration, fit_video=fit_video)
+
+    return _edit_copy(filepath, output_dir, "library_placement", mutate)
 
 
 def source_markers(filepath,output_dir,markers,clip_id=None,seek=False,*,source_sha256=None):

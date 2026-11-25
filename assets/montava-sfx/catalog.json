@@ -1,0 +1,90 @@
+[
+  {
+    "id": "click_001",
+    "titleAr": "نقرة خفيفة",
+    "titleEn": "Soft click",
+    "category": "interface-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "upstreamSha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+    "sha256": "5cec74b1329c0d433f7130fe58ed84b17486deea394ec4e52a665de8efa850e2"
+  },
+  {
+    "id": "click_004",
+    "titleAr": "نقرة واضحة",
+    "titleEn": "Sharp click",
+    "category": "interface-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "upstreamSha256": "09e2c1b643b71b9aff9932b4e02d78db116446b9a14b00a5b2a9b28d2668fd8e",
+    "sha256": "a9f729c432ca649097e93ce88eb1768079c9bd2455b611aba22ead546f53c3fa"
+  },
+  {
+    "id": "confirmation_001",
+    "titleAr": "تأكيد",
+    "titleEn": "Confirm",
+    "category": "interface-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "upstreamSha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a",
+    "sha256": "d24ddaa7146ad0c979fa215dcf491eea223a56267e56e71ba88df7e5cd38d34b"
+  },
+  {
+    "id": "bong_001",
+    "titleAr": "تنبيه قصير",
+    "titleEn": "Short alert",
+    "category": "interface-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "upstreamSha256": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+    "sha256": "bc80b3d9f10507d6af6cba2d1b70b24f068fd7e8d6b9df7956074bfcc80af83d"
+  },
+  {
+    "id": "impactPunch_medium_001",
+    "titleAr": "ضربة قصيرة",
+    "titleEn": "Short hit",
+    "category": "impact-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "upstreamSha256": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349",
+    "sha256": "385b49df559302a52136fc5e6bd495a21d2093f857ed8bdb2c6ddbc9cf4194a6"
+  },
+  {
+    "id": "impactWood_heavy_000",
+    "titleAr": "ضربة خشب ثقيلة",
+    "titleEn": "Heavy wood hit",
+    "category": "impact-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "upstreamSha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+    "sha256": "7bba3241bbcb0f79d2c537335f3769edd4abc0b903140cdd2c21d3538b9fee7f"
+  },
+  {
+    "id": "impactWood_light_002",
+    "titleAr": "طرق خشب خفيف",
+    "titleEn": "Soft wood knock",
+    "category": "impact-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "upstreamSha256": "b183cf7a5bd783817e0e4b82af34ac6658fa1927049089dadc8b15c2ecc771dc",
+    "sha256": "af8896e8bb7299eb31298baf75eabf0ffa9e0cdc36060fe1502beab9183833c4"
+  },
+  {
+    "id": "footstep_concrete_001",
+    "titleAr": "خطوة على إسمنت",
+    "titleEn": "Concrete footstep",
+    "category": "impact-sounds",
+    "license": "CC0-1.0",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "upstreamSha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d",
+    "sha256": "2ac52d8e2fa1b2b41289fe741548dbbfc9cf6a4211265027837fa9e0d6772c15"
+  }
+]

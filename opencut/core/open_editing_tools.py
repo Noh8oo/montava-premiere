@@ -137,7 +137,7 @@ def normalize_subtitles(subtitle_path,output_dir,offset_seconds=0):
                 dropped_events=dropped,clipped_events=clipped,styling_preserved=False,requires_review=True)
 
 
-def import_subtitles(filepath,output_dir,subtitle_path,offset_seconds=0,font_pixels=28,language='ar'):
+def import_subtitles(filepath,output_dir,subtitle_path,offset_seconds=0,font_pixels=28,language='ar',*,brand_style=None):
     from opencut.core.filmcraft_graphics import _edit_copy,_batch,active_sequence,_clips,TPS
     from opencut.core.filmcraft_project_tools import _load,_run
     from opencut.core.semantic_editing import LANGUAGES
@@ -148,9 +148,12 @@ def import_subtitles(filepath,output_dir,subtitle_path,offset_seconds=0,font_pix
         sequence=active_sequence(before);settings=sequence['settings']
         end=max((c['start']+c['duration'] for c in _clips(sequence)),default=0)/TPS
         if max(c['end'] for c in normalized['captions'])>end+.05:raise ValueError('Subtitles exceed the sequence duration')
-        track=_run(project,folder/'host-data','captions.import',dict(path=normalized['output_path'],name='OpenCut Imported Subtitles'))['track']
-        _batch(project,folder,[('captions.setStyle',dict(track=track,font='Segoe UI',size=font_pixels*1080/settings['height'],
-                      color='#ffffffff',background=True,backgroundColor='#000000bf',align='center',anchor='bottom',margin=.08)),
+        track=_run(project,folder/'host-data','captions.import',dict(path=normalized['output_path'],name='Montava Subtitles'))['track']
+        style=dict(track=track,font='Segoe UI',size=font_pixels*1080/settings['height'],
+                   color='#ffffffff',background=True,backgroundColor='#000000bf',align='center',anchor='bottom',margin=.08)
+        if brand_style is not None:
+            style.update(brand_style)
+        _batch(project,folder,[('captions.setStyle',style),
                               ('captions.setTrack',dict(track=track,language=language))])
         after=active_sequence(_load(project)[1]);native=next(t for t in after['caption_tracks'] if t['id']==track)['captions']
         if len(native)!=len(normalized['captions']):raise RuntimeError('Imported subtitle count changed')

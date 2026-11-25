@@ -17,7 +17,10 @@ _busy=threading.BoundedSemaphore(1)
 
 
 def model_path():
-    return Path(os.environ.get('OPENCUT_MODNET_MODEL',Path(__file__).resolve().parents[3]/'modnet-review/modnet.onnx')).resolve()
+    root=Path(__file__).resolve()
+    bundled=root.parents[2]/'runtime/modnet/modnet.onnx'
+    fallback=bundled if bundled.is_file() else root.parents[3]/'modnet-review/modnet.onnx'
+    return Path(os.environ.get('OPENCUT_MODNET_MODEL',fallback)).resolve()
 
 
 def status():

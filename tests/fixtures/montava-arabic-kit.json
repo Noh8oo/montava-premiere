@@ -1,0 +1,22 @@
+{
+  "brandKit": {
+    "schemaVersion": 1,
+    "brandId": "arabic-regression",
+    "channelName": "بودكاست 2026 · نهاد",
+    "logo": {"mimeType":"image/png","base64":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jUioAAAAASUVORK5CYII="},
+    "typography": {"fontId":"tahoma","family":"Tahoma","fallbackFamily":"Arial"},
+    "colors": {"primary":"#16282c","accent":"#f7c47c"},
+    "numerals": "arabicIndic"
+  },
+  "titles": [
+    {"id":"episode-mixed","template":"episode-title","primary":"الحلقة ١٢ مع Sara","secondary":"الموسم الثاني (Season 2)","number":"12","renderedNumber":"١٢"},
+    {"id":"guest-diacritics","template":"guest-card","primary":"مُحَمَّد عبد الرَّحمن","secondary":"ضيف الحلقة: Sara (Season 2)","number":"","renderedNumber":""},
+    {"id":"quote-shami","template":"quote-card","primary":"بكرا منرجع نحكي عن هالقصة","secondary":"","number":"","renderedNumber":""},
+    {"id":"guest-long","template":"guest-card","primary":"عبد الرحمن محمد سليمان Al-Khatib","secondary":"باحث في الإعلام الرقمي","number":"","renderedNumber":""},
+    {"id":"numbers-western","template":"episode-title","primary":"لقاء ٢٠٢٦ مع Sara (Part 2)","secondary":"","number":"۱۲٣","renderedNumber":"123","numerals":"western"}
+  ],
+  "review": [
+    {"id":"names-and-date","glossary":"عبد الرحمن، Sara Lee","words":["مُحَمَّد","عبد","الرَّحمن","وخمسة","فبراير","Sara","Lee","2026/11/22"],"flags":[[],["الاسم"],["الاسم"],["الرقم"],["التاريخ"],["الاسم"],["الاسم"],["التاريخ"]]},
+    {"id":"dialect-numbers","glossary":"","words":["تلاتين","خمسماية","اتنين","تموز","وبـعَشرة","مهندس"],"flags":[["الرقم"],["الرقم"],["الرقم"],["التاريخ"],["الرقم"],[]]}
+  ]
+}
